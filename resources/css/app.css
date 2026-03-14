@@ -1,0 +1,259 @@
+@import "tailwindcss";
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@theme {
+    --font-sans:
+        "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
+    --color-primary-50: #eef6ff;
+    --color-primary-100: #d9eaff;
+    --color-primary-200: #bcdaff;
+    --color-primary-300: #8ec3ff;
+    --color-primary-400: #59a2ff;
+    --color-primary-500: #3380ff;
+    --color-primary-600: #1b5ef5;
+    --color-primary-700: #1449e1;
+    --color-primary-800: #173bb6;
+    --color-primary-900: #19358f;
+    --color-primary-950: #142257;
+
+    --color-accent-50: #f0fdf4;
+    --color-accent-100: #dcfce7;
+    --color-accent-200: #bbf7d0;
+    --color-accent-300: #86efac;
+    --color-accent-400: #4ade80;
+    --color-accent-500: #22c55e;
+    --color-accent-600: #16a34a;
+    --color-accent-700: #15803d;
+    --color-accent-800: #166534;
+    --color-accent-900: #14532d;
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+    background: #1b5ef5;
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #3380ff;
+}
+
+/* Glass effect - light theme */
+.glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.04);
+}
+
+/* Gradient text */
+.gradient-text {
+    background: linear-gradient(135deg, #1b5ef5, #3380ff, #16a34a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.gradient-text-blue {
+    background: linear-gradient(135deg, #1b5ef5, #3380ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Hero gradient - light */
+.hero-gradient {
+    background: linear-gradient(135deg, #eef6ff 0%, #f8fafc 40%, #f0fdf4 100%);
+}
+
+/* Floating animation */
+@keyframes float {
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+.animate-float {
+    animation: float 6s ease-in-out infinite;
+}
+.animate-float-delayed {
+    animation: float 6s ease-in-out infinite 2s;
+}
+.animate-float-slow {
+    animation: float 8s ease-in-out infinite 1s;
+}
+
+/* Pulse glow - light */
+@keyframes pulseGlow {
+    0%,
+    100% {
+        box-shadow: 0 0 20px rgba(27, 94, 245, 0.15);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(27, 94, 245, 0.3);
+    }
+}
+.pulse-glow {
+    animation: pulseGlow 3s ease-in-out infinite;
+}
+
+/* Fade in up animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+}
+
+/* Stagger delays */
+.delay-100 {
+    animation-delay: 0.1s;
+}
+.delay-200 {
+    animation-delay: 0.2s;
+}
+.delay-300 {
+    animation-delay: 0.3s;
+}
+.delay-400 {
+    animation-delay: 0.4s;
+}
+.delay-500 {
+    animation-delay: 0.5s;
+}
+.delay-600 {
+    animation-delay: 0.6s;
+}
+
+/* Card hover lift */
+.card-hover {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px -12px rgba(27, 94, 245, 0.15);
+}
+
+/* Section line */
+.section-line {
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, #1b5ef5, #22c55e);
+    border-radius: 2px;
+}
+
+/* Dot grid pattern */
+.dot-pattern {
+    background-image: radial-gradient(
+        rgba(27, 94, 245, 0.08) 1px,
+        transparent 1px
+    );
+    background-size: 24px 24px;
+}
+
+/* Light card style */
+.light-card {
+    background: white;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.04),
+        0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+/* Custom Typography Fallback for WYSIWYG Editor */
+.prose {
+    color: #334155;
+    max-width: 65ch;
+    font-size: 1.125rem;
+    line-height: 1.75;
+}
+.prose p {
+    margin-top: 1.25em;
+    margin-bottom: 1.25em;
+}
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+    color: #0f172a;
+    font-weight: 700;
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+    line-height: 1.3333333;
+}
+.prose h1 {
+    font-size: 2.25em;
+}
+.prose h2 {
+    font-size: 1.5em;
+}
+.prose h3 {
+    font-size: 1.25em;
+}
+.prose a {
+    color: #1b5ef5;
+    text-decoration: underline;
+    font-weight: 500;
+}
+.prose strong {
+    color: #0f172a;
+    font-weight: 600;
+}
+.prose ol {
+    list-style-type: decimal;
+    padding-left: 1.625em;
+    margin-top: 1.25em;
+    margin-bottom: 1.25em;
+}
+.prose ul {
+    list-style-type: disc;
+    padding-left: 1.625em;
+    margin-top: 1.25em;
+    margin-bottom: 1.25em;
+}
+.prose li {
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+}
+.prose blockquote {
+    font-style: italic;
+    border-left-width: 0.25rem;
+    border-left-color: #cbd5e1;
+    padding-left: 1em;
+    margin-top: 1.6em;
+    margin-bottom: 1.6em;
+    color: #475569;
+}
+.prose img {
+    border-radius: 1rem;
+    border: 1px solid #f1f5f9;
+    max-width: 100%;
+    margin-top: 2em;
+    margin-bottom: 2em;
+}
