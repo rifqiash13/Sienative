@@ -1,26 +1,27 @@
-name: Deploy Company Profile
+name: Auto Deploy Sienative
 
 on:
   push:
-    branches: [main] # Jalankan otomatis saat push ke branch main
+    branches: [main]
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Deploy to VPS
+      - name: Deploying to VPS via SSH
         uses: appleboy/ssh-action@master
         with:
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USERNAME }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          key: ${{ secrets.SSH_KEY }}
           port: 22
           script: |
-            cd /var/www/sienative
+            cd /var/www/Sienative
             git pull origin main
             composer install --no-dev --optimize-autoloader
-            php artisan migrate --force
-            php artisan config:cache
-            php artisan route:cache
-            php artisan view:cache
-            echo "Deployment Berhasil!"
+            # Menggunakan PHP 8.4 sesuai kebutuhan library Anda
+            php8.4 artisan migrate --force
+            php8.4 artisan config:cache
+            php8.4 artisan route:cache
+            php8.4 artisan view:cache
+            echo "Deploy Selesai!"
