@@ -18,16 +18,16 @@ class DashboardController extends Controller
         $stats = [
             'total_messages' => ContactMessage::count(),
             'unread_messages' => ContactMessage::unread()->count(),
-            'total_testimonials' => Testimonial::count(),
             'total_clients' => Client::count(),
-            'total_services' => Service::count(),
-            'total_products' => Product::count(),
             'total_projects' => Project::count(),
-            'total_employees' => Employee::count(),
+            'total_talents' => \App\Models\Talent::count(),
+            'total_revenue' => Project::sum('revenue')
         ];
 
         $recentMessages = ContactMessage::latest()->take(5)->get();
+        $recentProjects = Project::latest()->take(5)->get();
+        $topTalents = \App\Models\Talent::withCount('assignments')->orderByDesc('assignments_count')->take(4)->get();
 
-        return view('admin.dashboard', compact('stats', 'recentMessages'));
+        return view('admin.dashboard', compact('stats', 'recentMessages', 'recentProjects', 'topTalents'));
     }
 }

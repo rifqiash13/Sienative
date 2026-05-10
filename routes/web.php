@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Route;
 
 // SEO Routes
 Route::get('/sitemap.xml', function () {
-    $projects = \App\Models\Project::active()->orderBy('updated_at', 'desc')->get();
+    $projects = \App\Models\Portfolio::active()->orderBy('updated_at', 'desc')->get();
 
     $content = '<?xml version="1.0" encoding="UTF-8"?>' . PHP_EOL;
     $content .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . PHP_EOL;
@@ -89,6 +89,9 @@ Route::get('/kontak', function () {
 
 Route::post('/kontak', [\App\Http\Controllers\HomeController::class, 'submitContact']);
 
+// Client Portal (Read Only)
+Route::get('/portal/{uuid}', [\App\Http\Controllers\Admin\ProjectController::class, 'clientPortal'])->name('client.portal');
+
 // Testimonial Link Generator (Public)
 Route::get('/testimoni/{token}', [\App\Http\Controllers\TestimonialInvitationController::class, 'show'])->name('testimonial.submit');
 Route::post('/testimoni/{token}', [\App\Http\Controllers\TestimonialInvitationController::class, 'store'])->name('testimonial.submit.store');
@@ -98,14 +101,14 @@ Route::get('/testimoni/{token}/thankyou', [\App\Http\Controllers\TestimonialInvi
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
 
 Route::get('/portfolio', function () {
-    $query = \App\Models\Project::active()->orderBy('sort_order');
+    $query = \App\Models\Portfolio::active()->orderBy('sort_order');
 
     if (request('category')) {
         $query->where('category', request('category'));
     }
 
     $projects = $query->paginate(12)->withQueryString();
-    $categories = \App\Models\Project::active()->whereNotNull('category')->where('category', '!=', '')->distinct()->pluck('category');
+    $categories = \App\Models\Portfolio::active()->whereNotNull('category')->where('category', '!=', '')->distinct()->pluck('category');
     return view('portfolio', compact('projects', 'categories'));
 })->name('portfolio');
 
@@ -206,10 +209,16 @@ Route::prefix('admin')->name('admin.')->middleware(AdminMiddleware::class)->grou
     Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
     Route::get('/projects/create', [ProjectController::class, 'create'])->name('projects.create');
     Route::post('/projects', [ProjectController::class, 'store'])->name('projects.store');
+    Route::get('/projects/{project}', [ProjectController::class, 'show'])->name('projects.show');
     Route::get('/projects/{project}/edit', [ProjectController::class, 'edit'])->name('projects.edit');
     Route::put('/projects/{project}', [ProjectController::class, 'update'])->name('projects.update');
     Route::delete('/projects/{project}', [ProjectController::class, 'destroy'])->name('projects.destroy');
     Route::patch('/projects/{project}/toggle', [ProjectController::class, 'toggleActive'])->name('projects.toggle');
+    Route::post('/projects/{project}/portfolio', [ProjectController::class, 'publishToPortfolio'])->name('projects.portfolio.publish');
+
+    // Content: Portfolios
+    Route::resource('/portfolios', \App\Http\Controllers\Admin\PortfolioController::class)->except(['show']);
+    Route::patch('/portfolios/{portfolio}/toggle', [\App\Http\Controllers\Admin\PortfolioController::class, 'toggleActive'])->name('portfolios.toggle');
 
     // Employees
     Route::get('/employees', [EmployeeController::class, 'index'])->name('employees.index');
@@ -220,6 +229,25 @@ Route::prefix('admin')->name('admin.')->middleware(AdminMiddleware::class)->grou
     Route::delete('/employees/{employee}', [EmployeeController::class, 'destroy'])->name('employees.destroy');
     Route::patch('/employees/{employee}/toggle', [EmployeeController::class, 'toggleActive'])->name('employees.toggle');
 
+    // Agency: Talents / Vendors
+    Route::resource('talents', \App\Http\Controllers\Admin\TalentController::class);
+
+    // Agency: Freelancer Candidate Pool
+    Route::resource('freelancer-candidates', \App\Http\Controllers\Admin\FreelancerCandidateController::class)
+        ->except(['create', 'edit']);
+    Route::patch('freelancer-candidates/{freelancerCandidate}/promote', [\App\Http\Controllers\Admin\FreelancerCandidateController::class, 'promote'])
+        ->name('freelancer-candidates.promote');
+
+    // Agency: Project Assignments (Talent)
+    Route::post('projects/{project}/talents', [\App\Http\Controllers\Admin\ProjectTalentController::class, 'store'])->name('projects.talents.store');
+    Route::delete('projects/{project}/talents/{assignment}', [\App\Http\Controllers\Admin\ProjectTalentController::class, 'destroy'])->name('projects.talents.destroy');
+    Route::post('projects/{project}/talents/{assignment}/upload-contract', [\App\Http\Controllers\Admin\ProjectTalentController::class, 'uploadContract'])->name('projects.talents.upload-contract');
+
+    // Agency: Project Milestones (Kanban)
+    Route::post('projects/{project}/milestones', [\App\Http\Controllers\Admin\ProjectMilestoneController::class, 'store'])->name('projects.milestones.store');
+    Route::patch('milestones/{milestone}', [\App\Http\Controllers\Admin\ProjectMilestoneController::class, 'update'])->name('projects.milestones.update');
+    Route::delete('milestones/{milestone}', [\App\Http\Controllers\Admin\ProjectMilestoneController::class, 'destroy'])->name('projects.milestones.destroy');
+
     // Settings
     Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
     Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
@@ -229,7 +257,25 @@ Route::prefix('admin')->name('admin.')->middleware(AdminMiddleware::class)->grou
     Route::get('/faqs/create', [FaqController::class, 'create'])->name('faqs.create');
     Route::post('/faqs', [FaqController::class, 'store'])->name('faqs.store');
     Route::get('/faqs/{faq}/edit', [FaqController::class, 'edit'])->name('faqs.edit');
-    Route::put('/faqs/{faq}', [FaqController::class, 'update'])->name('faqs.update');
-    Route::delete('/faqs/{faq}', [FaqController::class, 'destroy'])->name('faqs.destroy');
-    Route::patch('/faqs/{faq}/toggle', [FaqController::class, 'toggleActive'])->name('faqs.toggle');
+    // CRM: Dashboard
+    Route::get('crm/dashboard', [\App\Http\Controllers\Admin\CrmDashboardController::class, 'index'])->name('crm.dashboard');
+
+    // CRM: Companies
+    Route::resource('crm/companies', \App\Http\Controllers\Admin\CrmCompanyController::class)->names('crm.companies');
+
+    // CRM: Contacts
+    Route::resource('crm/contacts', \App\Http\Controllers\Admin\CrmContactController::class)->names('crm.contacts');
+
+    // CRM: Leads
+    Route::get('crm/leads/{lead}/proposal', [\App\Http\Controllers\Admin\CrmLeadController::class, 'proposal'])->name('crm.leads.proposal');
+    Route::post('crm/leads/{lead}/toggle-task', [\App\Http\Controllers\Admin\CrmLeadController::class, 'toggleTask'])->name('crm.leads.toggle-task');
+    Route::resource('crm/leads', \App\Http\Controllers\Admin\CrmLeadController::class)->names('crm.leads');
+
+    // CRM: Kanban Tasks (Pre-Sales SOP)
+    Route::patch('crm/tasks/{task}/status', [\App\Http\Controllers\Admin\CrmLeadTaskController::class, 'updateStatus'])->name('crm.tasks.status');
+    Route::post('crm/tasks/{task}/details', [\App\Http\Controllers\Admin\CrmLeadTaskController::class, 'updateDetails'])->name('crm.tasks.details');
+
+    // CRM: Activities
+    Route::post('crm/leads/{lead}/activities', [\App\Http\Controllers\Admin\CrmActivityController::class, 'store'])->name('crm.activities.store');
+    Route::patch('crm/activities/{activity}/complete', [\App\Http\Controllers\Admin\CrmActivityController::class, 'complete'])->name('crm.activities.complete');
 });

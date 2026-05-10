@@ -84,12 +84,12 @@
             const toggle = document.getElementById('sidebar-toggle');
             const sidebar = document.getElementById('admin-sidebar');
             const overlay = document.getElementById('sidebar-overlay');
-            if (!toggle || !sidebar) return;
-
-            toggle.addEventListener('click', () => {
-                sidebar.classList.toggle('-translate-x-full');
-                overlay.classList.toggle('hidden');
-            });
+            if (toggle && sidebar) {
+                toggle.addEventListener('click', () => {
+                    sidebar.classList.toggle('-translate-x-full');
+                    overlay.classList.toggle('hidden');
+                });
+            }
 
             if (overlay) {
                 overlay.addEventListener('click', () => {
@@ -97,6 +97,49 @@
                     overlay.classList.add('hidden');
                 });
             }
+
+            // Rupiah Auto Formatter Feature
+            const rupiahInputs = document.querySelectorAll('.rupiah-input');
+            
+            function formatRupiah(numberStr) {
+                let numberString = numberStr.replace(/[^,\d]/g, '').toString(),
+                    split = numberString.split(','),
+                    sisa = split[0].length % 3,
+                    rupiah = split[0].substr(0, sisa),
+                    ribuan = split[0].substr(sisa).match(/\d{3}/gi);
+
+                if (ribuan) {
+                    let separator = sisa ? '.' : '';
+                    rupiah += separator + ribuan.join('.');
+                }
+
+                rupiah = split[1] != undefined ? rupiah + ',' + split[1] : rupiah;
+                return rupiah;
+            }
+
+            rupiahInputs.forEach(input => {
+                if (input.value) {
+                    input.value = formatRupiah(input.value);
+                }
+
+                input.addEventListener('input', function(e) {
+                    let value = this.value.replace(/[^0-9]/g, '');
+                    this.value = value ? formatRupiah(value) : '';
+                });
+
+                const form = input.closest('form');
+                if (form) {
+                    form.addEventListener('submit', function() {
+                        const rawValue = input.value.replace(/[^0-9]/g, '');
+                        const hiddenInput = document.createElement('input');
+                        hiddenInput.type = 'hidden';
+                        hiddenInput.name = input.name;
+                        hiddenInput.value = rawValue;
+                        form.appendChild(hiddenInput);
+                        input.name = ''; 
+                    });
+                }
+            });
         });
     </script>
     

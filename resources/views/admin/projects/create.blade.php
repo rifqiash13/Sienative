@@ -1,92 +1,110 @@
 @extends('admin.layouts.app')
 
-@section('title', 'Tambah Proyek')
-@section('page-title', 'Tambah Proyek')
+@section('title', 'Tambah Proyek Baru')
+@section('page-title', 'Tambah Proyek Baru')
 
 @section('content')
-    <div class="">
-        <a href="{{ route('admin.projects.index') }}" class="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-primary-600 mb-6 transition">
+    <div>
+        <a href="{{ route('admin.projects.index') }}" class="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-slate-800 transition mb-6">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-            Kembali ke Proyek
+            Kembali ke Daftar Proyek
         </a>
 
-        <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-6 sm:p-8">
-            <h2 class="text-lg font-bold text-slate-800 mb-6">Tambah Proyek Baru</h2>
+        <form method="POST" action="{{ route('admin.projects.store') }}" class="space-y-6">
+            @csrf
 
-            <form method="POST" action="{{ route('admin.projects.store') }}" enctype="multipart/form-data" class="space-y-5">
-                @csrf
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Main Info -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+                        <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100">
+                            <div class="w-10 h-10 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                            </div>
+                            <div>
+                                <h2 class="text-base font-bold text-slate-800">Informasi Dasar</h2>
+                                <p class="text-xs text-slate-500">Detail identitas proyek dan klien</p>
+                            </div>
+                        </div>
 
-                <div>
-                    <label class="block text-sm font-medium text-slate-700 mb-1.5">Judul Proyek <span class="text-red-400">*</span></label>
-                    <input type="text" name="title" value="{{ old('title') }}" required
-                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition"
-                        placeholder="Nama proyek">
-                    @error('title') <p class="text-xs text-red-500 mt-1">{{ $message }}</p> @enderror
-                </div>
+                        <div class="space-y-5">
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-1.5">Nama Proyek <span class="text-red-500">*</span></label>
+                                <input type="text" name="title" value="{{ old('title') }}" required
+                                    class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:bg-white focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition"
+                                    placeholder="Contoh: Pembuatan Website E-Commerce">
+                                @error('title') <p class="text-xs text-red-500 mt-1">{{ $message }}</p> @enderror
+                            </div>
 
-                <div class="grid sm:grid-cols-2 gap-5">
-                    <div>
-                        <label class="block text-sm font-medium text-slate-700 mb-1.5">Nama Klien</label>
-                        <input type="text" name="client_name" value="{{ old('client_name') }}"
-                            class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition"
-                            placeholder="Perusahaan klien">
-                        @error('client_name') <p class="text-xs text-red-500 mt-1">{{ $message }}</p> @enderror
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-1.5">Nama Klien / Perusahaan</label>
+                                    <input type="text" name="client_name" value="{{ old('client_name') }}"
+                                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:bg-white focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition"
+                                        placeholder="PT. Contoh Sejahtera">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-1.5">Kategori / Layanan</label>
+                                    <input type="text" name="category" value="{{ old('category') }}"
+                                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:bg-white focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition"
+                                        placeholder="Web App, ERP, UI/UX">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-1.5">Deskripsi Lengkap <span class="text-red-500">*</span></label>
+                                <textarea name="description" rows="5" required
+                                    class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:bg-white focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition resize-none"
+                                    placeholder="Jelaskan kebutuhan fungsional dan ruang lingkup proyek ini...">{{ old('description') }}</textarea>
+                                @error('description') <p class="text-xs text-red-500 mt-1">{{ $message }}</p> @enderror
+                            </div>
+                        </div>
                     </div>
-                    <div>
-                        <label class="block text-sm font-medium text-slate-700 mb-1.5">Kategori</label>
-                        <input type="text" name="category" value="{{ old('category') }}"
-                            class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition"
-                            placeholder="Web App, Mobile App, dll">
-                        @error('category') <p class="text-xs text-red-500 mt-1">{{ $message }}</p> @enderror
+                </div>
+
+                <!-- Financial & Timeline -->
+                <div class="lg:col-span-1 space-y-6">
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+                        <div class="flex items-center gap-3 mb-6 pb-4 border-b border-slate-100">
+                            <div class="w-10 h-10 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <div>
+                                <h2 class="text-base font-bold text-slate-800">Target & Deadline</h2>
+                                <p class="text-xs text-slate-500">Nilai kontrak dan waktu</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-5">
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-1.5">Nilai Kontrak / Revenue (Rp)</label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                        <span class="text-slate-400 font-medium text-sm">Rp</span>
+                                    </div>
+                                    <input type="text" name="revenue" value="{{ old('revenue') }}"
+                                        class="rupiah-input w-full pl-11 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:bg-white focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition font-medium"
+                                        placeholder="0">
+                                </div>
+                                <p class="text-[10px] text-slate-400 mt-1.5 leading-tight">Digunakan untuk menghitung estimasi profit margin setelah dipotong biaya vendor.</p>
+                                @error('revenue') <p class="text-xs text-red-500 mt-1">{{ $message }}</p> @enderror
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-bold text-slate-700 mb-1.5">Tenggat Waktu (Deadline)</label>
+                                <input type="date" name="deadline_date" value="{{ old('deadline_date') }}"
+                                    class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:bg-white focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition font-medium">
+                                @error('deadline_date') <p class="text-xs text-red-500 mt-1">{{ $message }}</p> @enderror
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <button type="submit" class="flex-1 py-3 bg-primary-600 text-white text-sm font-bold rounded-xl hover:bg-primary-700 transition shadow-sm shadow-primary-600/20">Buat Proyek</button>
+                        <a href="{{ route('admin.projects.index') }}" class="flex-none px-6 py-3 bg-white text-slate-600 text-sm font-bold rounded-xl border border-slate-200 hover:bg-slate-50 transition">Batal</a>
                     </div>
                 </div>
-
-                <div>
-                    <label class="block text-sm font-medium text-slate-700 mb-1.5">Deskripsi <span class="text-red-400">*</span></label>
-                    <textarea name="description" rows="4" required
-                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition resize-none"
-                        placeholder="Deskripsi proyek...">{{ old('description') }}</textarea>
-                    @error('description') <p class="text-xs text-red-500 mt-1">{{ $message }}</p> @enderror
-                </div>
-
-                <div>
-                    <label class="block text-sm font-medium text-slate-700 mb-1.5">Gambar Proyek</label>
-                    <div class="border-2 border-dashed border-slate-200 rounded-xl p-6 text-center hover:border-primary-300 transition">
-                        <svg class="w-10 h-10 text-slate-300 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                        <input type="file" name="image" accept="image/*" class="text-sm text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-primary-50 file:text-primary-600 hover:file:bg-primary-100">
-                        <p class="text-xs text-slate-400 mt-2">PNG, JPG, WEBP (maks 2MB)</p>
-                    </div>
-                    @error('image') <p class="text-xs text-red-500 mt-1">{{ $message }}</p> @enderror
-                </div>
-
-                <div>
-                    <label class="block text-sm font-medium text-slate-700 mb-1.5">URL Proyek</label>
-                    <input type="url" name="project_url" value="{{ old('project_url') }}"
-                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition"
-                        placeholder="https://project-example.com">
-                    @error('project_url') <p class="text-xs text-red-500 mt-1">{{ $message }}</p> @enderror
-                </div>
-
-                <div>
-                    <label class="block text-sm font-medium text-slate-700 mb-1.5">Urutan</label>
-                    <input type="number" name="sort_order" value="{{ old('sort_order', 0) }}" min="0"
-                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:outline-none focus:bg-white focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition">
-                </div>
-
-                <div class="flex items-center gap-3">
-                    <label class="relative inline-flex items-center cursor-pointer">
-                        <input type="hidden" name="is_active" value="0">
-                        <input type="checkbox" name="is_active" value="1" {{ old('is_active', true) ? 'checked' : '' }} class="sr-only peer">
-                        <div class="w-9 h-5 bg-slate-200 peer-focus:ring-2 peer-focus:ring-primary-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-600"></div>
-                    </label>
-                    <span class="text-sm text-slate-600">Tampilkan di website</span>
-                </div>
-
-                <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
-                    <button type="submit" class="px-6 py-2.5 bg-primary-600 text-white text-sm font-medium rounded-xl hover:bg-primary-500 transition shadow-sm">Simpan</button>
-                    <a href="{{ route('admin.projects.index') }}" class="px-6 py-2.5 bg-white text-slate-600 text-sm font-medium rounded-xl border border-slate-200 hover:bg-slate-50 transition">Batal</a>
-                </div>
-            </form>
-        </div>
+            </div>
+        </form>
     </div>
 @endsection

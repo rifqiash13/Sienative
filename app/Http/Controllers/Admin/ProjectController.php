@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Project;
+use App\Models\Talent;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 
 class ProjectController extends Controller
 {
@@ -38,28 +40,32 @@ class ProjectController extends Controller
             'title' => 'required|string|max:255',
             'client_name' => 'nullable|string|max:255',
             'description' => 'required|string',
-            'image' => 'nullable|image|mimes:png,jpg,jpeg,webp|max:2048',
-            'project_url' => 'nullable|url|max:255',
             'category' => 'nullable|string|max:100',
-            'is_active' => 'boolean',
-            'sort_order' => 'integer|min:0',
+            'revenue' => 'nullable|numeric|min:0',
+            'deadline_date' => 'nullable|date',
         ]);
 
-        if ($request->hasFile('image')) {
-            $file = $request->file('image');
-            $filename = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('uploads/projects'), $filename);
-            $validated['image_path'] = 'uploads/projects/' . $filename;
-        }
-
-        $validated['is_active'] = $request->boolean('is_active');
-        $validated['sort_order'] = $validated['sort_order'] ?? 0;
-        unset($validated['image']);
+        $validated['uuid'] = (string) Str::uuid();
 
         Project::create($validated);
 
         return redirect()->route('admin.projects.index')
             ->with('success', 'Proyek berhasil ditambahkan.');
+    }
+
+    public function show(Project $project)
+    {
+        $project->load(['talents', 'milestones']);
+        // Form lists
+        $availableTalents = Talent::orderBy('name')->get();
+        
+        return view('admin.projects.show', compact('project', 'availableTalents'));
+    }
+
+    public function clientPortal($uuid)
+    {
+        $project = Project::with('milestones')->where('uuid', $uuid)->firstOrFail();
+        return view('admin.projects.client_portal', compact('project'));
     }
 
     public function edit(Project $project)
@@ -73,25 +79,10 @@ class ProjectController extends Controller
             'title' => 'required|string|max:255',
             'client_name' => 'nullable|string|max:255',
             'description' => 'required|string',
-            'image' => 'nullable|image|mimes:png,jpg,jpeg,webp|max:2048',
-            'project_url' => 'nullable|url|max:255',
             'category' => 'nullable|string|max:100',
-            'is_active' => 'boolean',
-            'sort_order' => 'integer|min:0',
+            'revenue' => 'nullable|numeric|min:0',
+            'deadline_date' => 'nullable|date',
         ]);
-
-        if ($request->hasFile('image')) {
-            if ($project->image_path && File::exists(public_path($project->image_path))) {
-                File::delete(public_path($project->image_path));
-            }
-            $file = $request->file('image');
-            $filename = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('uploads/projects'), $filename);
-            $validated['image_path'] = 'uploads/projects/' . $filename;
-        }
-
-        $validated['is_active'] = $request->boolean('is_active');
-        unset($validated['image']);
 
         $project->update($validated);
 
@@ -114,7 +105,22 @@ class ProjectController extends Controller
     public function toggleActive(Project $project)
     {
         $project->update(['is_active' => !$project->is_active]);
+        return redirect()->back()->with('success', 'Status proyek diperbarui.');
+    }
 
-        return back()->with('success', 'Status proyek berhasil diubah.');
+    public function publishToPortfolio(Project $project)
+    {
+        \App\Models\Portfolio::create([
+            'title' => $project->title,
+            'client_name' => $project->client_name,
+            'category' => $project->category,
+            'description' => $project->description,
+            'image_path' => $project->image_path,
+            'project_url' => $project->project_url,
+            'sort_order' => \App\Models\Portfolio::max('sort_order') + 1,
+            'is_active' => true,
+        ]);
+
+        return redirect()->back()->with('success', 'Proyek berhasil dipublikasikan ke Portofolio. Anda dapat melengkapi gambarnya di menu Portofolio.');
     }
 }
