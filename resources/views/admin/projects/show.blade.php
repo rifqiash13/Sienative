@@ -117,7 +117,7 @@
                 <div class="p-4 space-y-3">
                     @forelse($project->talents as $talent)
                         <div class="p-3 border border-slate-100 rounded-xl bg-slate-50/50 hover:border-primary-200 transition relative group">
-                            <form action="{{ route('admin.projects.talents.destroy', [$project, $talent->pivot->id]) }}" method="POST" class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition" onsubmit="return confirm('Hapus talent dari proyek ini?')">
+                            <form action="{{ route('admin.projects.talents.destroy', [$project, $talent->pivot->id]) }}" method="POST" class="absolute top-2 right-2 lg:opacity-0 group-hover:opacity-100 transition" onsubmit="return confirm('Hapus talent dari proyek ini?')">
                                 @csrf @method('DELETE')
                                 <button type="submit" class="text-red-400 hover:text-red-600 w-6 h-6 flex items-center justify-center bg-white rounded-lg border border-red-100">
                                     <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -204,7 +204,7 @@
                                         <p class="text-sm font-semibold text-slate-800 leading-snug mb-2">{{ $milestone->title }}</p>
                                         <div class="flex items-center justify-between">
                                             <span class="text-[10px] font-bold px-2 py-0.5 rounded-full {{ $col['bg'] }} {{ $col['color'] }} border {{ $col['border'] }}">{{ $col['label'] }}</span>
-                                            <form action="{{ route('admin.projects.milestones.destroy', $milestone) }}" method="POST" onsubmit="return confirm('Hapus tugas?')" class="opacity-0 group-hover:opacity-100">
+                                            <form action="{{ route('admin.projects.milestones.destroy', $milestone) }}" method="POST" onsubmit="return confirm('Hapus tugas?')" class="lg:opacity-0 group-hover:opacity-100">
                                                 @csrf @method('DELETE')
                                                 <button type="submit" class="w-5 h-5 flex items-center justify-center text-slate-300 hover:text-red-500 transition">
                                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>

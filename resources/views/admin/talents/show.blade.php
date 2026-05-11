@@ -159,7 +159,7 @@
 
             <!-- Work History -->
             <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
-                <div class="px-6 py-4 border-b border-slate-100 bg-slate-50 flex items-center justify-between">
+                <div class="px-3 sm:px-6 py-4 border-b border-slate-100 bg-slate-50 flex items-center justify-between">
                     <h3 class="font-bold text-slate-800">Riwayat Proyek (Semua)</h3>
                     <span class="text-xs font-bold text-slate-500 bg-slate-200 px-2.5 py-1 rounded-full">{{ $talent->assignments->count() }} proyek</span>
                 </div>
@@ -170,7 +170,7 @@
                 @else
                     <div class="divide-y divide-slate-50">
                         @foreach($talent->assignments->sortByDesc('created_at') as $a)
-                        <div class="px-6 py-4 flex items-start justify-between gap-4">
+                        <div class="px-3 sm:px-6 py-4 flex items-start justify-between gap-4">
                             <div class="flex-1 min-w-0">
                                 <div class="flex items-center gap-2 flex-wrap">
                                     <h4 class="font-semibold text-slate-800 text-sm">{{ $a->project->title ?? '(Proyek dihapus)' }}</h4>

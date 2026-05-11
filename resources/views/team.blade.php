@@ -19,7 +19,7 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
                 Talenta Terbaik Kami
             </div>
-            <h1 class="text-4xl sm:text-5xl font-extrabold text-white mb-4 fade-in-up delay-100">Orang-Orang Hebat di <span class="gradient-text">Balik Layar</span></h1>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-white mb-4 fade-in-up delay-100">Orang-Orang Hebat di <span class="gradient-text">Balik Layar</span></h1>
             <p class="text-lg text-slate-400 max-w-2xl mx-auto fade-in-up delay-200">Kombinasi antara inovasi, keahlian teknis, dan dedikasi untuk menciptakan solusi digital terbaik bagi bisnis Anda.</p>
         </div>
     </section>
@@ -78,11 +78,11 @@
     {{-- CTA --}}
     <section class="py-20 bg-white">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-3xl font-extrabold text-slate-900 mb-4">Tertarik Bergabung dengan Tim Kami?</h2>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">Tertarik Bergabung dengan Tim Kami?</h2>
             <p class="text-slate-500 mb-8 max-w-xl mx-auto">Kami selalu mencari talenta berbakat untuk mewujudkan solusi digital masa depan.</p>
-            <a href="mailto:{{ \App\Models\Setting::get('contact_email', 'hello@sienative.co.id') }}" class="inline-flex items-center gap-2 px-8 py-3.5 bg-slate-900 text-white font-bold rounded-2xl shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all duration-300">
+            <a href="mailto:{{ \App\Models\Setting::get('contact_email', 'hello@sienative.co.id') }}" class="inline-flex w-full sm:w-auto justify-center items-center gap-2 px-6 py-3 sm:px-8 sm:py-3.5 text-sm sm:text-base bg-slate-900 text-white font-bold rounded-2xl shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all duration-300">
                 Peluang Karir
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
             </a>
         </div>
     </section>

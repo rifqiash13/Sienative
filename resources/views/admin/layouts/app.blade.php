@@ -9,14 +9,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css'])
 </head>
-<body class="bg-slate-100 font-sans antialiased">
-    <div class="min-h-screen flex">
+<body class="bg-slate-100 font-sans antialiased overflow-x-hidden">
+    <div class="min-h-screen flex overflow-x-hidden">
 
         {{-- Sidebar --}}
         @include('admin.partials.sidebar')
 
         {{-- Main Content --}}
-        <div class="flex-1 lg:ml-64">
+        <div class="flex-1 lg:ml-64 overflow-x-hidden">
             {{-- Topbar --}}
             <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-lg border-b border-slate-200/80">
                 <div class="flex items-center justify-between px-4 sm:px-6 lg:px-8 h-16">

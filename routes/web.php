@@ -87,7 +87,7 @@ Route::get('/kontak', function () {
     return view('contact');
 })->name('contact');
 
-Route::post('/kontak', [\App\Http\Controllers\HomeController::class, 'submitContact']);
+Route::post('/kontak', [ContactController::class, 'store'])->name('contact.store');
 
 // Client Portal (Read Only)
 Route::get('/portal/{uuid}', [\App\Http\Controllers\Admin\ProjectController::class, 'clientPortal'])->name('client.portal');
@@ -98,7 +98,6 @@ Route::post('/testimoni/{token}', [\App\Http\Controllers\TestimonialInvitationCo
 Route::get('/testimoni/{token}/thankyou', [\App\Http\Controllers\TestimonialInvitationController::class, 'thankyou'])->name('testimonial.thankyou');
 
 // Admin Routes
-Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
 
 Route::get('/portfolio', function () {
     $query = \App\Models\Portfolio::active()->orderBy('sort_order');
@@ -143,7 +142,7 @@ Route::get('/blog/{post:slug}', function (\App\Models\Post $post) {
 // AUTH ROUTES
 // ==========================================
 Route::get('/admin/login', [LoginController::class, 'showLoginForm'])->name('login');
-Route::post('/admin/login', [LoginController::class, 'login']);
+Route::post('/admin/login', [LoginController::class, 'login'])->middleware('throttle:5,1');
 Route::post('/admin/logout', [LoginController::class, 'logout'])->name('logout');
 
 // ==========================================

@@ -15,25 +15,29 @@
             <div>
                 <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-100 text-xs font-medium text-primary-700 mb-8 fade-in-up border border-primary-200">
                     <span class="w-2 h-2 rounded-full bg-accent-500 animate-pulse"></span>
-                    IT Consultant & SaaS ERP Solutions
+                    {{ \App\Models\Setting::get('company_tagline', 'IT Consultant & SaaS ERP Solutions') }}
                 </div>
 
-                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6 fade-in-up delay-100 text-slate-900">
-                    Transformasi Digital
-                    <span class="gradient-text block">Bisnis Anda</span>
-                    Bersama Kami
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-4 sm:mb-6 fade-in-up delay-100 text-slate-900">
+                    @php
+                        $heroTitle = \App\Models\Setting::get('hero_title', 'Transformasi Digital *Bisnis Anda* Bersama Kami');
+                        // Escape first for security, then replace *word* with gradient span
+                        $heroTitle = e($heroTitle);
+                        $heroTitle = preg_replace('/\*([^\*]+)\*/', '<span class="gradient-text block">$1</span>', $heroTitle);
+                    @endphp
+                    {!! nl2br($heroTitle) !!}
                 </h1>
 
-                <p class="text-lg text-slate-600 leading-relaxed max-w-xl mb-10 fade-in-up delay-200">
-                    Sienative Digital Indonesia menghadirkan solusi IT consulting dan produk SaaS ERP yang dirancang untuk meningkatkan efisiensi dan mendorong pertumbuhan bisnis Anda.
+                <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl mb-8 sm:mb-10 fade-in-up delay-200">
+                    {{ \App\Models\Setting::get('hero_subtitle', 'Sienative Digital Indonesia menghadirkan solusi IT consulting dan produk SaaS ERP yang dirancang untuk meningkatkan efisiensi dan mendorong pertumbuhan bisnis Anda.') }}
                 </p>
 
-                <div class="flex flex-wrap gap-4 fade-in-up delay-300">
-                    <a href="#contact" class="group inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-primary-600 to-primary-500 text-white font-semibold rounded-2xl shadow-xl shadow-primary-600/20 hover:shadow-primary-500/40 hover:scale-105 transition-all duration-300">
+                <div class="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 fade-in-up delay-300">
+                    <a href="#contact" class="group w-full sm:w-auto justify-center inline-flex items-center gap-2 px-6 py-3 sm:px-8 sm:py-4 text-sm sm:text-base bg-gradient-to-r from-primary-600 to-primary-500 text-white font-semibold rounded-2xl shadow-xl shadow-primary-600/20 hover:shadow-primary-500/40 hover:scale-105 transition-all duration-300">
                         Konsultasi Gratis
-                        <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                     </a>
-                    <a href="#products" class="inline-flex items-center gap-2 px-8 py-4 bg-white text-slate-700 font-semibold rounded-2xl border border-slate-200 hover:border-primary-300 hover:text-primary-600 shadow-sm hover:shadow-md transition-all duration-300">
+                    <a href="#products" class="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-6 py-3 sm:px-8 sm:py-4 text-sm sm:text-base bg-white text-slate-700 font-semibold rounded-2xl border border-slate-200 hover:border-primary-300 hover:text-primary-600 shadow-sm hover:shadow-md transition-all duration-300">
                         Lihat Produk
                     </a>
                 </div>

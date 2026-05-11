@@ -18,31 +18,31 @@
         </div>
     @else
         <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
-            <div class="overflow-x-auto">
+            <div class="w-full overflow-hidden">
                 <table class="w-full text-sm text-left">
                     <thead class="bg-slate-50 text-slate-500 font-medium border-b border-slate-100">
                         <tr>
-                            <th class="px-6 py-4">Nama Perusahaan</th>
-                            <th class="px-6 py-4">Industri</th>
-                            <th class="px-6 py-4">Email & Telepon</th>
-                            <th class="px-6 py-4 text-right">Aksi</th>
+                            <th class="px-3 sm:px-6 py-4">Nama Perusahaan</th>
+                            <th class="px-3 sm:px-6 py-4">Industri</th>
+                            <th class="px-3 sm:px-6 py-4">Email & Telepon</th>
+                            <th class="px-3 sm:px-6 py-4 text-right">Aksi</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">
                         @foreach($companies as $company)
                         <tr class="hover:bg-slate-50 transition">
-                            <td class="px-6 py-4">
+                            <td class="px-3 sm:px-6 py-4">
                                 <span class="font-medium text-slate-800">{{ $company->name }}</span>
                                 @if($company->website)
                                     <div class="text-xs text-slate-400 mt-0.5">{{ $company->website }}</div>
                                 @endif
                             </td>
-                            <td class="px-6 py-4 text-slate-600">{{ $company->industry ?? '-' }}</td>
-                            <td class="px-6 py-4">
+                            <td class="px-3 sm:px-6 py-4 text-slate-600">{{ $company->industry ?? '-' }}</td>
+                            <td class="px-3 sm:px-6 py-4">
                                 <div class="text-slate-800">{{ $company->email ?? '-' }}</div>
                                 <div class="text-xs text-slate-500 mt-0.5">{{ $company->phone ?? '-' }}</div>
                             </td>
-                            <td class="px-6 py-4 text-right space-x-2 w-32">
+                            <td class="px-3 sm:px-6 py-4 text-right space-x-2 w-32">
                                 <div class="flex items-center justify-end gap-2">
                                     <a href="{{ route('admin.crm.companies.edit', $company) }}" class="text-primary-600 hover:text-primary-800 p-2 bg-primary-50 hover:bg-primary-100 rounded-lg transition">Edit</a>
                                     <form action="{{ route('admin.crm.companies.destroy', $company) }}" method="POST" onsubmit="return confirm('Hapus perusahaan ini?')">

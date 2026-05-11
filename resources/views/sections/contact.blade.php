@@ -15,7 +15,7 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                 Hubungi Kami
             </div>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4">Mari <span class="gradient-text-blue">Berdiskusi</span></h2>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mb-4">Mari <span class="gradient-text-blue">Berdiskusi</span></h2>
             <div class="section-line mx-auto mb-6"></div>
             <p class="text-slate-500">Hubungi kami untuk konsultasi gratis dan temukan solusi terbaik untuk bisnis Anda.</p>
         </div>

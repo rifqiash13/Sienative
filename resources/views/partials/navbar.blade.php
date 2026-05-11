@@ -12,12 +12,25 @@
         <div class="flex items-center justify-between h-20">
             {{-- Logo --}}
             <a href="{{ route('home') }}" class="flex items-center gap-3 group">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center shadow-lg shadow-primary-500/20 group-hover:shadow-primary-500/40 transition-shadow">
-                    <span class="text-white font-bold text-lg">S</span>
-                </div>
+                @php
+                    $companyLogo = \App\Models\Setting::get('company_logo');
+                    $companyName = \App\Models\Setting::get('company_name', 'Sienative Digital Indonesia');
+                    $nameParts = explode(' ', $companyName, 2);
+                    $firstName = $nameParts[0] ?? 'Sienative';
+                    $restName = $nameParts[1] ?? 'Digital Indonesia';
+                    $initial = strtoupper(substr($firstName, 0, 1));
+                @endphp
+                
+                @if($companyLogo)
+                    <img src="{{ asset($companyLogo) }}" alt="{{ $companyName }}" class="h-10 object-contain drop-shadow-md shrink-0">
+                @else
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center shadow-lg shadow-primary-500/20 group-hover:shadow-primary-500/40 transition-shadow shrink-0">
+                        <span class="text-white font-bold text-lg">{{ $initial }}</span>
+                    </div>
+                @endif
                 <div>
-                    <span id="logo-text" class="text-lg font-bold {{ $logoColor }} tracking-tight transition-colors">Sienative</span>
-                    <span id="logo-subtext" class="block text-[10px] {{ $logoSubColor }} -mt-1 tracking-widest uppercase transition-colors">Digital Indonesia</span>
+                    <span id="logo-text" class="text-lg font-bold {{ $logoColor }} tracking-tight transition-colors">{{ $firstName }}</span>
+                    <span id="logo-subtext" class="block text-[10px] {{ $logoSubColor }} -mt-1 tracking-widest uppercase transition-colors">{{ $restName }}</span>
                 </div>
             </a>
 
@@ -44,15 +57,15 @@
         </div>
 
         {{-- Mobile Menu --}}
-        <div id="mobile-menu" class="hidden md:hidden pb-6 space-y-1 bg-white/95 rounded-2xl px-2 mt-2 shadow-lg border border-slate-100">
-            <a href="#hero" class="block px-4 py-3 text-slate-600 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition">Beranda</a>
-            <a href="#about" class="block px-4 py-3 text-slate-600 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition">Tentang</a>
-            <a href="#services" class="block px-4 py-3 text-slate-600 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition">Layanan</a>
-            <a href="#products" class="block px-4 py-3 text-slate-600 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition">Produk</a>
-            <a href="#testimonials" class="block px-4 py-3 text-slate-600 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition">Testimoni</a>
-            <a href="{{ route('portfolio') }}" class="block px-4 py-3 text-slate-600 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition">Portfolio</a>
-            <a href="#faq" class="block px-4 py-3 text-slate-600 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition">FAQ</a>
-            <a href="#contact" class="block mt-2 px-4 py-3 text-center font-semibold text-white bg-gradient-to-r from-primary-600 to-primary-500 rounded-xl">Hubungi Kami</a>
+        <div id="mobile-menu" class="hidden md:hidden pb-4 space-y-1 bg-white/95 backdrop-blur-sm rounded-2xl px-2 mt-2 shadow-lg border border-slate-100">
+            <a href="{{ route('home') }}" class="block px-4 py-2.5 text-sm font-medium text-slate-600 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition">Beranda</a>
+            <a href="{{ route('about') }}" class="block px-4 py-2.5 text-sm font-medium text-slate-600 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition">Tentang</a>
+            <a href="{{ route('services') }}" class="block px-4 py-2.5 text-sm font-medium text-slate-600 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition">Layanan</a>
+            <a href="{{ route('products') }}" class="block px-4 py-2.5 text-sm font-medium text-slate-600 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition">Produk</a>
+            <a href="{{ route('portfolio') }}" class="block px-4 py-2.5 text-sm font-medium text-slate-600 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition">Portfolio</a>
+            <a href="{{ route('team') }}" class="block px-4 py-2.5 text-sm font-medium text-slate-600 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition">Tim Kami</a>
+            <a href="{{ route('blog.index') }}" class="block px-4 py-2.5 text-sm font-medium text-slate-600 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition">Blog</a>
+            <a href="{{ route('contact') }}" class="block mt-3 px-4 py-2.5 text-sm text-center font-semibold text-white bg-gradient-to-r from-primary-600 to-primary-500 rounded-xl hover:from-primary-500 hover:to-primary-400 transition-all shadow-md shadow-primary-600/20">Hubungi Kami</a>
         </div>
     </div>
 </nav>

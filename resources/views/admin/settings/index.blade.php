@@ -8,13 +8,13 @@
         <p class="text-sm text-slate-500 mb-6">Kelola informasi perusahaan, kontak, dan media sosial yang ditampilkan di website.</p>
 
 
-        <form method="POST" action="{{ route('admin.settings.update') }}">
+        <form method="POST" action="{{ route('admin.settings.update') }}" enctype="multipart/form-data">
             @csrf @method('PUT')
 
             @foreach($groups as $groupKey => $group)
                 <div class="bg-white rounded-2xl border border-slate-100 shadow-sm mb-6 overflow-hidden">
                     {{-- Group Header --}}
-                    <div class="px-6 py-4 border-b border-slate-100 flex items-center gap-3">
+                    <div class="px-3 sm:px-6 py-4 border-b border-slate-100 flex items-center gap-3">
                         <div class="w-8 h-8 rounded-lg bg-primary-50 border border-primary-100 flex items-center justify-center text-primary-600">
                             {!! $group['icon'] !!}
                         </div>
@@ -31,6 +31,14 @@
                                     @if($setting->type === 'textarea')
                                         <textarea id="{{ $setting->key }}" name="{{ $setting->key }}" rows="3"
                                             class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition resize-none">{{ $setting->value }}</textarea>
+                                    @elseif($setting->type === 'image')
+                                        @if($setting->value)
+                                            <div class="mb-2">
+                                                <img src="{{ asset($setting->value) }}" alt="Preview" class="h-16 rounded object-contain border border-slate-200 bg-slate-50 p-1">
+                                            </div>
+                                        @endif
+                                        <input type="file" id="{{ $setting->key }}" name="{{ $setting->key }}" accept="image/*"
+                                            class="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary-50 file:text-primary-700 hover:file:bg-primary-100 transition">
                                     @else
                                         <input type="{{ $setting->type === 'tel' ? 'text' : $setting->type }}"
                                             id="{{ $setting->key }}" name="{{ $setting->key }}" value="{{ $setting->value }}"

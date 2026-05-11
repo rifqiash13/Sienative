@@ -1,5 +1,5 @@
 @php
-    $contactEmail = \App\Models\Setting::get('contact_email', 'hello@sienative.co.id');
+    $contactEmail = \App\Models\Setting::get('contact_email', 'support@sienative.id]');
     $contactPhone = \App\Models\Setting::get('contact_phone', '+62 812 3456 7890');
     $contactAddress = \App\Models\Setting::get('contact_address', 'Tangerang, Indonesia');
     $companyDesc = \App\Models\Setting::get('company_description', 'Konsultan IT & penyedia solusi SaaS ERP terpercaya untuk transformasi digital bisnis Indonesia.');
@@ -10,21 +10,34 @@
 @endphp
 
 <footer class="relative bg-slate-900 border-t border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 sm:gap-12">
             {{-- Brand --}}
             <div class="lg:col-span-1">
                 <a href="#hero" class="flex items-center gap-3 mb-6">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center">
-                        <span class="text-white font-bold text-lg">S</span>
-                    </div>
+                    @php
+                        $companyLogo = \App\Models\Setting::get('company_logo');
+                        $companyName = \App\Models\Setting::get('company_name', 'Sienative Digital Indonesia');
+                        $nameParts = explode(' ', $companyName, 2);
+                        $firstName = $nameParts[0] ?? 'Sienative';
+                        $restName = $nameParts[1] ?? 'Digital Indonesia';
+                        $initial = strtoupper(substr($firstName, 0, 1));
+                    @endphp
+                    
+                    @if($companyLogo)
+                        <img src="{{ asset($companyLogo) }}" alt="{{ $companyName }}" class="h-10 object-contain drop-shadow-md shrink-0">
+                    @else
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center shrink-0">
+                            <span class="text-white font-bold text-lg">{{ $initial }}</span>
+                        </div>
+                    @endif
                     <div>
-                        <span class="text-lg font-bold text-white tracking-tight">Sienative</span>
-                        <span class="block text-[10px] text-primary-400 -mt-1 tracking-widest uppercase">Digital Indonesia</span>
+                        <span class="text-lg font-bold text-white tracking-tight">{{ $firstName }}</span>
+                        <span class="block text-[10px] text-primary-400 -mt-1 tracking-widest uppercase">{{ $restName }}</span>
                     </div>
                 </a>
                 <p class="text-slate-400 text-sm leading-relaxed mb-6">{{ $companyDesc }}</p>
-                <div class="flex gap-3">
+                <div class="flex flex-wrap gap-3">
                     @if($socialTwitter)
                     <a href="{{ $socialTwitter }}" target="_blank" rel="noopener" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-primary-600 flex items-center justify-center text-slate-400 hover:text-white transition-all duration-300">
                         <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
@@ -91,8 +104,8 @@
             </div>
         </div>
 
-        <div class="mt-14 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p class="text-sm text-slate-500">&copy; {{ date('Y') }} PT Sienative Digital Indonesia. All rights reserved.</p>
+        <div class="mt-10 sm:mt-14 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <p class="text-sm text-slate-500">&copy; {{ date('Y') }} {{ \App\Models\Setting::get('company_name', 'Sienative Digital Indonesia') }}. All rights reserved.</p>
         </div>
     </div>
 </footer>

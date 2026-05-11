@@ -19,7 +19,7 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
                 Layanan Profesional
             </div>
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white mb-6 fade-in-up delay-100 tracking-tight">Keahlian Kami untuk <span class="gradient-text">Bisnis Anda</span></h1>
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white mb-6 fade-in-up delay-100 tracking-tight">Keahlian Kami untuk <span class="gradient-text">Bisnis Anda</span></h1>
             <p class="text-lg text-slate-400 max-w-3xl mx-auto fade-in-up delay-200 leading-relaxed">Sienative Digital Indonesia menyediakan berbagai layanan yang mencakup konsultasi teknologi, pengembangan sistem, desain produk digital, hingga pengelolaan infrastruktur server, sehingga klien dapat memperoleh solusi teknologi yang terintegrasi dalam satu layanan.</p>
         </div>
     </section>
@@ -42,7 +42,7 @@
                         </div>
                         <div class="lg:col-span-8 lg:order-1">
                             <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-primary-50 text-xs font-bold text-primary-700 uppercase tracking-widest mb-4">Konsultasi</div>
-                            <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6">IT Consulting</h2>
+                            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6">IT Consulting</h2>
                             <p class="text-lg text-slate-600 leading-relaxed">
                                 Kami membantu perusahaan dalam merancang strategi teknologi yang tepat melalui pendekatan konsultatif, mulai dari analisis kebutuhan sistem, perancangan arsitektur teknologi, hingga perencanaan implementasi solusi digital yang sesuai dengan kebutuhan bisnis.
                             </p>
@@ -61,7 +61,7 @@
                         </div>
                         <div class="lg:col-span-8">
                             <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-accent-50 text-xs font-bold text-accent-700 uppercase tracking-widest mb-4">Pengembangan</div>
-                            <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6">Custom Software Development</h2>
+                            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6">Custom Software Development</h2>
                             <p class="text-lg text-slate-600 leading-relaxed mb-6">
                                 Kami mengembangkan berbagai sistem dan aplikasi yang disesuaikan dengan kebutuhan operasional bisnis. Semua sistem dikembangkan dengan memperhatikan skalabilitas, keamanan data, dan kemudahan penggunaan sehingga dapat mendukung pertumbuhan bisnis dalam jangka panjang.
                             </p>
@@ -96,7 +96,7 @@
                         </div>
                         <div class="lg:col-span-8 lg:order-1">
                             <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-indigo-50 text-xs font-bold text-indigo-700 uppercase tracking-widest mb-4">Desain</div>
-                            <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6">UI/UX Design & Digital Product Design</h2>
+                            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6">UI/UX Design & Digital Product Design</h2>
                             <p class="text-lg text-slate-600 leading-relaxed mb-6">
                                 Selain pengembangan sistem, kami juga menyediakan layanan desain produk digital untuk memastikan setiap aplikasi memiliki tampilan yang profesional, intuitif, dan mudah digunakan oleh pengguna. Pendekatan desain kami berfokus pada user experience, efisiensi penggunaan sistem, dan konsistensi visual.
                             </p>
@@ -133,7 +133,7 @@
                         </div>
                         <div class="lg:col-span-8">
                             <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-purple-50 text-xs font-bold text-purple-700 uppercase tracking-widest mb-4">Identitas</div>
-                            <h2 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6">Branding & Digital Identity</h2>
+                            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6">Branding & Digital Identity</h2>
                             <p class="text-lg text-slate-600 leading-relaxed mb-6">
                                 Untuk mendukung pengembangan produk digital secara menyeluruh, kami juga menyediakan layanan branding dan identitas visual yang dapat digunakan oleh perusahaan maupun produk digital yang dikembangkan. Kami membantu bisnis membangun identitas digital yang kuat, profesional, dan mudah dikenali.
                             </p>
@@ -232,13 +232,13 @@
         <div class="absolute inset-0 dot-pattern opacity-10"></div>
         <div class="absolute top-0 right-0 w-96 h-96 bg-primary-600/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10" data-animate>
-            <h2 class="text-4xl font-extrabold text-white mb-6">Siap Memulai Transformasi Bisnis Anda?</h2>
-            <p class="text-lg text-slate-300 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-white mb-6">Siap Memulai Transformasi Bisnis Anda?</h2>
+            <p class="text-base sm:text-lg text-slate-300 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
                 Mari berdiskusi mengenai tantangan bisnis yang Anda hadapi dan temukan solusi inovatif bersama ahli teknologi kami.
             </p>
-            <a href="{{ route('contact') }}" class="inline-flex items-center gap-3 px-8 py-4 bg-primary-600 text-white font-bold rounded-2xl shadow-lg shadow-primary-600/30 hover:bg-primary-500 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+            <a href="{{ route('contact') }}" class="inline-flex w-full sm:w-auto justify-center items-center gap-3 px-6 py-3 sm:px-8 sm:py-4 text-sm sm:text-base bg-primary-600 text-white font-bold rounded-2xl shadow-lg shadow-primary-600/30 hover:bg-primary-500 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
                 Konsultasi Proyek Sekarang
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
             </a>
         </div>
     </section>

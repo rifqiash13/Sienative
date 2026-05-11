@@ -5,12 +5,24 @@
 <aside id="admin-sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-slate-200 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 flex flex-col">
     {{-- Logo --}}
     <div class="flex items-center gap-3 px-6 h-16 border-b border-slate-100 shrink-0">
-        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center">
-            <span class="text-white font-bold text-base">S</span>
-        </div>
-        <div>
-            <span class="text-base font-bold text-slate-800 tracking-tight">Sienative</span>
-            <span class="block text-[9px] text-primary-600 -mt-0.5 tracking-widest uppercase">Admin Panel</span>
+        @php
+            $companyLogo = \App\Models\Setting::get('company_logo');
+            $companyName = \App\Models\Setting::get('company_name', 'Sienative Digital Indonesia');
+            $nameParts = explode(' ', $companyName, 2);
+            $firstName = $nameParts[0] ?? 'Sienative';
+            $initial = strtoupper(substr($firstName, 0, 1));
+        @endphp
+        
+        @if($companyLogo)
+            <img src="{{ asset($companyLogo) }}" alt="{{ $companyName }}" class="h-8 object-contain shrink-0">
+        @else
+            <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center shrink-0">
+                <span class="text-white font-bold text-base">{{ $initial }}</span>
+            </div>
+        @endif
+        <div class="overflow-hidden">
+            <span class="text-base font-bold text-slate-800 tracking-tight truncate block">{{ $firstName }}</span>
+            <span class="block text-[9px] text-primary-600 -mt-0.5 tracking-widest uppercase truncate">Admin Panel</span>
         </div>
     </div>
 

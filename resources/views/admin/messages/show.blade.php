@@ -59,7 +59,7 @@
         </div>
 
         {{-- Actions --}}
-        <div class="px-6 py-4 border-t border-slate-100 flex items-center justify-between">
+        <div class="px-3 sm:px-6 py-4 border-t border-slate-100 flex items-center justify-between">
             <a href="mailto:{{ $message->email }}" class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-primary-600 rounded-xl hover:bg-primary-500 transition">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                 Balas via Email

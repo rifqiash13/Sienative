@@ -19,7 +19,7 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 Profil Perusahaan
             </div>
-            <h1 class="text-4xl sm:text-5xl font-extrabold text-white mb-4 fade-in-up delay-100">Lebih Dekat dengan <span class="gradient-text">Sienative</span></h1>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-white mb-4 fade-in-up delay-100">Lebih Dekat dengan <span class="gradient-text">Sienative</span></h1>
             <p class="text-lg text-slate-400 max-w-2xl mx-auto fade-in-up delay-200">Mengetahui sejarah, nilai, visi misi, dan komitmen kami dalam membangun inovasi solusi digital untuk Indonesia.</p>
         </div>
     </section>
@@ -34,7 +34,7 @@
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                         Perjalanan Kisah Kami
                     </div>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-6 leading-tight">
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mb-6 leading-tight">
                         Transformasi Digital untuk <span class="gradient-text-blue">Bisnis Masa Depan</span>
                     </h2>
                     <div class="w-16 h-1.5 bg-gradient-to-r from-primary-600 to-primary-400 rounded-full mb-8"></div>
@@ -82,7 +82,7 @@
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
                     Komitmen Sienative
                 </div>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-6 leading-tight">Membangun Sistem yang <span class="gradient-text">Memberi Dampak Nyata</span></h2>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mb-6 leading-tight">Membangun Sistem yang <span class="gradient-text">Memberi Dampak Nyata</span></h2>
                 <p class="text-lg text-slate-600 leading-relaxed">
                     Kami percaya bahwa keberhasilan sebuah sistem tidak hanya ditentukan oleh teknologi yang digunakan, tetapi juga oleh bagaimana sistem tersebut mampu mendukung proses bisnis secara efektif dan memberikan pengalaman terbaik bagi penggunanya.
                 </p>
@@ -143,7 +143,7 @@
                             <p class="text-slate-600">Dengan pengalaman pengembangan multisektoral, kami berkomitmen menjadi partner teknologi andalan perusahaan di Indonesia.</p>
                         </div>
                         <div class="shrink-0">
-                            <a href="{{ route('contact') }}" class="inline-flex items-center justify-center px-8 py-3.5 bg-slate-900 text-white font-bold rounded-xl hover:bg-primary-600 transition-colors shadow-lg">Diskusikan Proyek</a>
+                            <a href="{{ route('contact') }}" class="inline-flex w-full sm:w-auto items-center justify-center px-6 py-3 sm:px-8 sm:py-3.5 text-sm sm:text-base bg-slate-900 text-white font-bold rounded-xl hover:bg-primary-600 transition-colors shadow-lg">Diskusikan Proyek</a>
                         </div>
                     </div>
                 </div>
@@ -167,7 +167,7 @@
                             <div class="w-16 h-16 bg-white/10 backdrop-blur-md rounded-2xl flex items-center justify-center text-white mb-8 border border-white/20">
                                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                             </div>
-                            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-6">Visi Perusahaan</h2>
+                            <h2 class="text-2xl sm:text-4xl font-extrabold text-white mb-6">Visi Perusahaan</h2>
                             <p class="text-xl sm:text-2xl text-slate-300 leading-relaxed font-light">
                                 "Menjadi perusahaan IT Consultant dan Digital Product Developer terpercaya yang membantu bisnis di Indonesia bertransformasi secara digital melalui solusi teknologi yang inovatif, efisien, dan berkelanjutan."
                             </p>
@@ -181,7 +181,7 @@
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
                         Roadmap Kami
                     </div>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-10 leading-tight">Misi Menuju Keunggulan <span class="gradient-text">Inovasi Digital</span></h2>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mb-10 leading-tight">Misi Menuju Keunggulan <span class="gradient-text">Inovasi Digital</span></h2>
                     
                     <div class="space-y-8">
                         <div class="flex gap-6 group">
@@ -236,11 +236,11 @@
     {{-- CTA --}}
     <section class="py-20 bg-slate-50 border-t border-slate-100">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-animate>
-            <h2 class="text-3xl font-extrabold text-slate-900 mb-4">Ingin Mengetahui Tim di Balik Sienative?</h2>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">Ingin Mengetahui Tim di Balik Sienative?</h2>
             <p class="text-slate-500 mb-8 max-w-xl mx-auto">Lihat siapa saja talenta dan profesional hebat yang mendedikasikan ilmunya, atau jadilah salah satu dari tim revolusioner kami.</p>
-            <a href="{{ route('team') }}" class="inline-flex items-center gap-2 px-8 py-3.5 bg-primary-600 text-white font-bold rounded-2xl shadow-lg shadow-primary-500/30 hover:bg-primary-500 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+            <a href="{{ route('team') }}" class="inline-flex w-full sm:w-auto justify-center items-center gap-2 px-6 py-3 sm:px-8 sm:py-3.5 text-sm sm:text-base bg-primary-600 text-white font-bold rounded-2xl shadow-lg shadow-primary-500/30 hover:bg-primary-500 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
                 Lihat Tim Kami
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
             </a>
         </div>
     </section>

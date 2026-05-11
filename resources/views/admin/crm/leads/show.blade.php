@@ -316,7 +316,7 @@
                         </div>
                     </div>
 
-                    <div class="px-6 py-4 border-t border-slate-100 bg-slate-50 flex justify-end gap-3">
+                    <div class="px-3 sm:px-6 py-4 border-t border-slate-100 bg-slate-50 flex justify-end gap-3">
                         <button type="button" onclick="closeTaskModal()" class="px-5 py-2.5 text-sm font-bold text-slate-600 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition">Batalkan</button>
                         <button type="submit" class="px-6 py-2.5 text-sm font-bold text-white bg-primary-600 rounded-xl hover:bg-primary-700 transition shadow-sm">Simpan Perubahan</button>
                     </div>

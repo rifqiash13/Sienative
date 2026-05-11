@@ -18,7 +18,7 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
                 Portfolio Kami
             </div>
-            <h1 class="text-4xl sm:text-5xl font-extrabold text-white mb-4">Proyek yang Telah <span class="gradient-text">Kami Kerjakan</span></h1>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-white mb-4">Proyek yang Telah <span class="gradient-text">Kami Kerjakan</span></h1>
             <p class="text-lg text-slate-400 max-w-2xl mx-auto">Lihat berbagai proyek yang telah kami selesaikan untuk klien-klien kami di berbagai industri.</p>
         </div>
     </section>
@@ -106,13 +106,13 @@
     {{-- CTA --}}
     <section class="py-20 bg-white">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-3xl font-extrabold text-slate-900 mb-4">Punya Proyek yang Ingin Diwujudkan?</h2>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">Punya Proyek yang Ingin Diwujudkan?</h2>
             <p class="text-slate-500 mb-8 max-w-xl mx-auto">Hubungi kami untuk konsultasi gratis dan diskusikan bagaimana kami bisa membantu bisnis Anda.</p>
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="{{ route('home') }}#contact" class="px-8 py-3.5 bg-gradient-to-r from-primary-600 to-primary-500 text-white font-bold rounded-2xl shadow-lg shadow-primary-600/20 hover:shadow-primary-500/40 hover:scale-[1.02] transition-all duration-300">
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+                <a href="{{ route('home') }}#contact" class="w-full sm:w-auto text-center px-6 py-3 sm:px-8 sm:py-3.5 bg-gradient-to-r from-primary-600 to-primary-500 text-white font-bold text-sm sm:text-base rounded-2xl shadow-lg shadow-primary-600/20 hover:shadow-primary-500/40 hover:scale-[1.02] transition-all duration-300">
                     Hubungi Kami
                 </a>
-                <a href="{{ route('home') }}" class="px-8 py-3.5 bg-slate-100 text-slate-700 font-medium rounded-2xl hover:bg-slate-200 transition">
+                <a href="{{ route('home') }}" class="w-full sm:w-auto text-center px-6 py-3 sm:px-8 sm:py-3.5 bg-slate-100 text-slate-700 font-medium text-sm sm:text-base rounded-2xl hover:bg-slate-200 transition">
                     Kembali ke Beranda
                 </a>
             </div>

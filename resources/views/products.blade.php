@@ -19,7 +19,7 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
                 Software-as-a-Service Ekosistem
             </div>
-            <h1 class="text-4xl sm:text-5xl lg:text-7xl font-extrabold text-white mb-6 fade-in-up delay-100 tracking-tight leading-tight">
+            <h1 class="text-3xl sm:text-5xl lg:text-7xl font-extrabold text-white mb-4 sm:mb-6 fade-in-up delay-100 tracking-tight leading-tight">
                 Infrastruktur Digital<br><span class="gradient-text">Bisnis Modern</span>
             </h1>
             <p class="text-lg lg:text-xl text-slate-400 max-w-3xl mx-auto fade-in-up delay-200 leading-relaxed font-light">
@@ -33,7 +33,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid lg:grid-cols-2 gap-16 items-center">
                 <div data-animate class="fade-in-up">
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-6 leading-tight">
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mb-6 leading-tight">
                         Dibangun untuk <span class="gradient-text-blue">Kinerja & Keandalan</span> Tanpa Kompromi
                     </h2>
                     <div class="w-16 h-1.5 bg-gradient-to-r from-accent-500 to-primary-500 rounded-full mb-8"></div>
@@ -92,7 +92,7 @@
                 <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent-50 text-xs font-bold tracking-widest uppercase text-accent-700 mb-6 border border-accent-200">
                     Katalog SaaS
                 </div>
-                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 mb-6 leading-tight">Portofolio <span class="gradient-text">Produk SaaS</span></h2>
+                <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 mb-6 leading-tight">Portofolio <span class="gradient-text">Produk SaaS</span></h2>
                 <p class="text-lg text-slate-600 leading-relaxed">
                     Lebih dari sekadar software, kami menghadirkan ekosistem sistem yang saling terkoneksi untuk mentransformasi cara kerja tim, mengelola data, dan melayani pelanggan Anda.
                 </p>
@@ -112,7 +112,7 @@
                                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
                                     @endif
                                 </div>
-                                <h3 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-4">{{ $product->title }}</h3>
+                                <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mb-4">{{ $product->title }}</h3>
                                 <p class="text-lg text-slate-600 leading-relaxed mb-8 max-w-2xl">
                                     {{ $product->description }}
                                 </p>
@@ -130,7 +130,7 @@
                                     </div>
                                 @endif
                                 
-                                <a href="{{ route('contact') }}" class="inline-flex items-center gap-2 px-6 py-3 bg-slate-900 text-white text-sm font-bold rounded-xl shadow-lg hover:bg-{{ $product->color }}-600 hover:-translate-y-1 transition-all duration-300">
+                                <a href="{{ route('contact') }}" class="inline-flex w-full sm:w-auto justify-center items-center gap-2 px-6 py-3 bg-slate-900 text-white text-sm font-bold rounded-xl shadow-lg hover:bg-{{ $product->color }}-600 hover:-translate-y-1 transition-all duration-300">
                                     Konsultasi Implementasi
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                                 </a>
@@ -163,7 +163,7 @@
                                     <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-{{ $sp['color'] }}-500 to-{{ $sp['color'] }}-700 flex items-center justify-center text-white mb-6 shadow-lg shadow-{{ $sp['color'] }}-500/30 group-hover:scale-110 transition-transform duration-500">
                                         {!! $sp['icon'] !!}
                                     </div>
-                                    <h3 class="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-4">{{ $sp['title'] }}</h3>
+                                    <h3 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mb-4">{{ $sp['title'] }}</h3>
                                     <p class="text-lg text-slate-600 leading-relaxed mb-8 max-w-2xl">
                                         {{ $sp['desc'] }}
                                     </p>
@@ -179,7 +179,7 @@
                                         @endforeach
                                     </div>
                                     
-                                    <a href="{{ route('contact') }}" class="inline-flex items-center gap-2 px-6 py-3 bg-slate-900 text-white text-sm font-bold rounded-xl shadow-lg hover:bg-{{ $sp['color'] }}-600 hover:-translate-y-1 transition-all duration-300">
+                                    <a href="{{ route('contact') }}" class="inline-flex w-full sm:w-auto justify-center items-center gap-2 px-6 py-3 bg-slate-900 text-white text-sm font-bold rounded-xl shadow-lg hover:bg-{{ $sp['color'] }}-600 hover:-translate-y-1 transition-all duration-300">
                                         Konsultasi Implementasi
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                                     </a>
@@ -207,11 +207,11 @@
             <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800 border border-slate-700 text-xs font-bold tracking-widest text-white mb-6 uppercase">
                 Free Trial & Enterprise Plan
             </div>
-            <h2 class="text-4xl lg:text-5xl font-extrabold text-white mb-6">Jadwalkan Demo Platform Kami</h2>
+            <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-6">Jadwalkan Demo Platform Kami</h2>
             <p class="text-lg text-slate-300 font-light mb-10 max-w-2xl mx-auto leading-relaxed">
                 Manfaatkan demonstrasi eksklusif hari ini untuk melihat secara langsung bagaimana infrastruktur SaaS Sienative dapat mendorong skala efisiensi tim Anda 10x lipat.
             </p>
-            <a href="{{ route('contact') }}" class="inline-flex items-center gap-3 px-8 py-4 bg-white text-slate-900 font-bold rounded-2xl shadow-lg border border-slate-200 hover:bg-primary-50 hover:text-primary-600 hover:-translate-y-1 transition-all duration-300">
+            <a href="{{ route('contact') }}" class="inline-flex w-full sm:w-auto justify-center items-center gap-3 px-6 py-3 sm:px-8 sm:py-4 text-sm sm:text-base bg-white text-slate-900 font-bold rounded-2xl shadow-lg border border-slate-200 hover:bg-primary-50 hover:text-primary-600 hover:-translate-y-1 transition-all duration-300">
                 Pesan Jadwal Demo Gratis
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
             </a>

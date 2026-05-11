@@ -28,31 +28,31 @@
                 <p class="text-xs text-slate-400 mt-1">Tambahkan produk digital perusahaan Anda.</p>
             </div>
         @else
-            <div class="overflow-x-auto">
-                <table class="w-full text-left">
+            <div class="w-full overflow-hidden">
+                <table class="w-full text-left whitespace-normal break-words">
                     <thead>
                         <tr class="border-b border-slate-100">
-                            <th class="px-6 py-3 text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Produk</th>
-                            <th class="px-6 py-3 text-[10px] font-semibold text-slate-400 uppercase tracking-wider hidden md:table-cell">Deskripsi</th>
-                            <th class="px-6 py-3 text-[10px] font-semibold text-slate-400 uppercase tracking-wider hidden sm:table-cell">Fitur</th>
-                            <th class="px-6 py-3 text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Status</th>
-                            <th class="px-6 py-3 text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Aksi</th>
+                            <th class="px-3 sm:px-6 py-3 text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Produk</th>
+                            <th class="px-3 sm:px-6 py-3 text-[10px] font-semibold text-slate-400 uppercase tracking-wider hidden md:table-cell">Deskripsi</th>
+                            <th class="px-3 sm:px-6 py-3 text-[10px] font-semibold text-slate-400 uppercase tracking-wider hidden sm:table-cell">Fitur</th>
+                            <th class="px-3 sm:px-6 py-3 text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Status</th>
+                            <th class="px-3 sm:px-6 py-3 text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Aksi</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-50">
                         @foreach($products as $product)
                             <tr class="hover:bg-slate-50 transition">
-                                <td class="px-6 py-4">
+                                <td class="px-3 sm:px-6 py-4">
                                     <p class="text-sm font-semibold text-slate-800">{{ $product->title }}</p>
                                     <p class="text-xs text-slate-400">{{ $product->color }}</p>
                                 </td>
-                                <td class="px-6 py-4 hidden md:table-cell">
+                                <td class="px-3 sm:px-6 py-4 hidden md:table-cell">
                                     <p class="text-sm text-slate-500 truncate max-w-xs">{{ Str::limit($product->description, 60) }}</p>
                                 </td>
-                                <td class="px-6 py-4 hidden sm:table-cell">
+                                <td class="px-3 sm:px-6 py-4 hidden sm:table-cell">
                                     <span class="text-xs text-slate-500">{{ count($product->features ?? []) }} fitur</span>
                                 </td>
-                                <td class="px-6 py-4">
+                                <td class="px-3 sm:px-6 py-4">
                                     <form method="POST" action="{{ route('admin.products.toggle', $product) }}">
                                         @csrf @method('PATCH')
                                         <button type="submit" class="px-2.5 py-1 text-[10px] font-bold rounded-full transition {{ $product->is_active ? 'bg-accent-50 text-accent-700 border border-accent-200 hover:bg-accent-100' : 'bg-slate-50 text-slate-400 border border-slate-200 hover:bg-slate-100' }}">
@@ -60,7 +60,7 @@
                                         </button>
                                     </form>
                                 </td>
-                                <td class="px-6 py-4">
+                                <td class="px-3 sm:px-6 py-4">
                                     <div class="flex items-center gap-1">
                                         <a href="{{ route('admin.products.edit', $product) }}" class="p-1.5 text-slate-400 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition" title="Edit">
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
@@ -80,7 +80,7 @@
             </div>
 
             @if($products->hasPages())
-                <div class="px-6 py-4 border-t border-slate-100">{{ $products->links() }}</div>
+                <div class="px-3 sm:px-6 py-4 border-t border-slate-100">{{ $products->links() }}</div>
             @endif
         @endif
     </div>

@@ -170,7 +170,7 @@
 
             <!-- Edit Quick Form -->
             <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
-                <div class="px-6 py-4 border-b border-slate-100 bg-slate-50">
+                <div class="px-3 sm:px-6 py-4 border-b border-slate-100 bg-slate-50">
                     <h3 class="text-sm font-bold text-slate-800">Edit Data Kandidat</h3>
                 </div>
                 <form action="{{ route('admin.freelancer-candidates.update', $freelancerCandidate) }}" method="POST" class="p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">

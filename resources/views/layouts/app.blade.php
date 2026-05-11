@@ -4,35 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    {{-- Dynamic Title --}}
-    <title>@yield('title', 'Sienative Digital Indonesia - IT Consultant & SaaS ERP Solutions')</title>
+    {{-- SEO Dasar --}}
+    <title>@yield('title', config('app.name', 'Sienative Digital Indonesia'))</title>
+    <meta name="description" content="@yield('meta-description', 'Sienative Digital Indonesia - Solusi IT Consulting dan SaaS ERP Solutions untuk pertumbuhan bisnis Anda.')">
+    <meta name="keywords" content="@yield('meta-keywords', 'IT Consultant, SaaS ERP, Software Development Indonesia, Sienative')">
+    <meta name="author" content="Sienative Digital Indonesia">
 
-    {{-- Dynamic Meta Description --}}
-    <meta name="description" content="@yield('meta-description', 'Sienative Digital Indonesia - IT Consultant & SaaS ERP Solutions. Solusi digital terpercaya untuk transformasi bisnis Anda.')">
-    <meta name="keywords" content="@yield('meta-keywords', 'IT Consultant, SaaS, ERP, POS, Warehouse Management, Sienative Digital Indonesia, software development, transformasi digital')">
-    <meta name="author" content="PT Sienative Digital Indonesia">
-    <meta name="robots" content="@yield('meta-robots', 'index, follow')">
+    {{-- Favicon & Apple Touch Icon --}}
+    <link rel="icon" type="image/png" href="{{ asset('SDI.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('SDI.png') }}">
 
     {{-- Canonical URL --}}
     <link rel="canonical" href="@yield('canonical', url()->current())">
 
-    {{-- Open Graph / Facebook --}}
+    {{-- Open Graph (Facebook/WhatsApp) --}}
     <meta property="og:type" content="@yield('og-type', 'website')">
     <meta property="og:url" content="@yield('og-url', url()->current())">
-    <meta property="og:title" content="@yield('og-title', 'Sienative Digital Indonesia - IT Consultant & SaaS ERP Solutions')">
-    <meta property="og:description" content="@yield('og-description', 'Solusi digital terpercaya untuk transformasi bisnis Anda. IT Consulting, ERP, POS, Warehouse Management.')">
-    <meta property="og:image" content="@yield('og-image', asset('img/og-default.png'))">
-    <meta property="og:site_name" content="Sienative Digital Indonesia">
-    <meta property="og:locale" content="id_ID">
+    <meta property="og:title" content="@yield('og-title', config('app.name', 'Sienative Digital Indonesia'))">
+    <meta property="og:description" content="@yield('og-description', 'Sienative Digital Indonesia - Solusi IT Consulting dan SaaS ERP Solutions untuk pertumbuhan bisnis Anda.')">
+    <meta property="og:image" content="@yield('og-image', asset('SDI.png'))">
+    <meta property="og:site_name" content="{{ config('app.name', 'Sienative Digital Indonesia') }}">
 
     {{-- Twitter Card --}}
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="@yield('og-title', 'Sienative Digital Indonesia - IT Consultant & SaaS ERP Solutions')">
-    <meta name="twitter:description" content="@yield('og-description', 'Solusi digital terpercaya untuk transformasi bisnis Anda. IT Consulting, ERP, POS, Warehouse Management.')">
-    <meta name="twitter:image" content="@yield('og-image', asset('img/og-default.png'))">
-
-    {{-- Favicon --}}
-    <link rel="icon" type="image/png" href="{{ asset('favicon.ico') }}">
+    <meta name="twitter:title" content="@yield('og-title', config('app.name', 'Sienative Digital Indonesia'))">
+    <meta name="twitter:description" content="@yield('og-description', 'Sienative Digital Indonesia - Solusi IT Consulting dan SaaS ERP Solutions untuk pertumbuhan bisnis Anda.')">
+    <meta name="twitter:image" content="@yield('og-image', asset('SDI.png'))">
 
     {{-- Fonts --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -26,7 +26,7 @@
                 <span class="text-sm font-medium text-slate-800">{{ $post->author_name }}</span>
             </div>
             
-            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight mb-8">
+            <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight mb-8">
                 {{ $post->title }}
             </h1>
 

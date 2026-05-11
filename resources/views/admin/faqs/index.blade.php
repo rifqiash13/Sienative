@@ -20,29 +20,29 @@
 @endif
 
 <div class="bg-white border border-slate-100 shadow-sm rounded-2xl overflow-hidden">
-    <div class="overflow-x-auto">
-        <table class="w-full text-left text-sm text-slate-600">
+    <div class="w-full overflow-hidden">
+        <table class="w-full text-left text-sm text-slate-600 whitespace-normal break-words">
             <thead class="bg-slate-50/50 border-b border-slate-100 text-slate-500">
                 <tr>
-                    <th class="px-6 py-4 font-medium w-16 text-center">No</th>
-                    <th class="px-6 py-4 font-medium">Point Pertanyaan / Jawaban</th>
-                    <th class="px-6 py-4 font-medium text-center w-28">Urutan</th>
-                    <th class="px-6 py-4 font-medium text-center w-32">Status</th>
-                    <th class="px-6 py-4 font-medium text-center w-32">Aksi</th>
+                    <th class="px-3 sm:px-6 py-4 font-medium w-16 text-center">No</th>
+                    <th class="px-3 sm:px-6 py-4 font-medium">Point Pertanyaan / Jawaban</th>
+                    <th class="px-3 sm:px-6 py-4 font-medium text-center w-28">Urutan</th>
+                    <th class="px-3 sm:px-6 py-4 font-medium text-center w-32">Status</th>
+                    <th class="px-3 sm:px-6 py-4 font-medium text-center w-32">Aksi</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
                 @forelse($faqs as $faq)
                     <tr class="hover:bg-slate-50/50 transition-colors group">
-                        <td class="px-6 py-4 text-center">{{ $faqs->firstItem() + $loop->index }}</td>
-                        <td class="px-6 py-4">
+                        <td class="px-3 sm:px-6 py-4 text-center">{{ $faqs->firstItem() + $loop->index }}</td>
+                        <td class="px-3 sm:px-6 py-4">
                             <p class="font-semibold text-slate-800 mb-1">{{ $faq->question }}</p>
                             <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed">{{ $faq->answer }}</p>
                         </td>
-                        <td class="px-6 py-4 text-center">
+                        <td class="px-3 sm:px-6 py-4 text-center">
                             <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-50 text-slate-600 font-medium border border-slate-100">{{ $faq->sort_order }}</span>
                         </td>
-                        <td class="px-6 py-4">
+                        <td class="px-3 sm:px-6 py-4">
                             <form action="{{ route('admin.faqs.toggle', $faq) }}" method="POST" class="flex justify-center">
                                 @csrf @method('PATCH')
                                 <button type="submit" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary-600 focus:ring-offset-2 {{ $faq->is_active ? 'bg-primary-600' : 'bg-slate-200' }}">
@@ -50,8 +50,8 @@
                                 </button>
                             </form>
                         </td>
-                        <td class="px-6 py-4">
-                            <div class="flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <td class="px-3 sm:px-6 py-4">
+                            <div class="flex items-center justify-center gap-2 lg:opacity-0 group-hover:opacity-100 transition-opacity">
                                 <a href="{{ route('admin.faqs.edit', $faq) }}" class="p-2 text-slate-400 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition" title="Edit">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                 </a>
@@ -79,7 +79,7 @@
     </div>
     
     @if($faqs->hasPages())
-        <div class="px-6 py-4 border-t border-slate-100 bg-slate-50/50">
+        <div class="px-3 sm:px-6 py-4 border-t border-slate-100 bg-slate-50/50">
             {{ $faqs->links() }}
         </div>
     @endif

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Sienative Admin</title>
+    <title>Login - {{ \App\Models\Setting::get('company_name', 'Sienative') }} Admin</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,12 +14,25 @@
         {{-- Logo --}}
         <div class="text-center mb-8">
             <a href="{{ route('home') }}" class="inline-flex items-center gap-3">
-                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center shadow-lg shadow-primary-500/20">
-                    <span class="text-white font-bold text-xl">S</span>
-                </div>
-                <div class="text-left">
-                    <span class="text-xl font-bold text-slate-800 tracking-tight">Sienative</span>
-                    <span class="block text-[10px] text-primary-600 -mt-1 tracking-widest uppercase">Digital Indonesia</span>
+                @php
+                    $companyLogo = \App\Models\Setting::get('company_logo');
+                    $companyName = \App\Models\Setting::get('company_name', 'Sienative Digital Indonesia');
+                    $nameParts = explode(' ', $companyName, 2);
+                    $firstName = $nameParts[0] ?? 'Sienative';
+                    $restName = $nameParts[1] ?? 'Digital Indonesia';
+                    $initial = strtoupper(substr($firstName, 0, 1));
+                @endphp
+
+                @if($companyLogo)
+                    <img src="{{ asset($companyLogo) }}" alt="{{ $companyName }}" class="h-12 object-contain drop-shadow-md shrink-0">
+                @else
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center shadow-lg shadow-primary-500/20 shrink-0">
+                        <span class="text-white font-bold text-xl">{{ $initial }}</span>
+                    </div>
+                @endif
+                <div class="text-left overflow-hidden">
+                    <span class="text-xl font-bold text-slate-800 tracking-tight truncate block">{{ $firstName }}</span>
+                    <span class="block text-[10px] text-primary-600 -mt-1 tracking-widest uppercase truncate">{{ $restName }}</span>
                 </div>
             </a>
         </div>
@@ -70,7 +83,7 @@
             </form>
         </div>
 
-        <p class="text-center text-xs text-slate-400 mt-6">&copy; {{ date('Y') }} PT Sienative Digital Indonesia</p>
+        <p class="text-center text-xs text-slate-400 mt-6">&copy; {{ date('Y') }} {{ \App\Models\Setting::get('company_name', 'Sienative Digital Indonesia') }}</p>
     </div>
 </body>
 </html>
