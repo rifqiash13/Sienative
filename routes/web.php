@@ -60,7 +60,7 @@ Route::get('/robots.txt', function () {
     return response($content, 200)->header('Content-Type', 'text/plain');
 })->name('robots');
 Route::get('/', function () {
-    $services = \App\Models\Service::active()->orderBy('sort_order')->take(3)->get();
+    $services = \App\Models\Service::active()->orderBy('sort_order')->take(4)->get();
     $clients = \App\Models\Client::active()->orderBy('sort_order')->get();
     $testimonials = \App\Models\Testimonial::active()->orderBy('sort_order')->take(3)->get();
     $products = \App\Models\Product::active()->orderBy('sort_order')->take(3)->get();
