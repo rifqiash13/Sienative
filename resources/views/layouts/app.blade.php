@@ -8,7 +8,7 @@
     <title>@yield('title', config('app.name', 'Sienative Digital Indonesia'))</title>
     <meta name="description" content="@yield('meta-description', 'Sienative Digital Indonesia - Solusi IT Consulting dan SaaS ERP Solutions untuk pertumbuhan bisnis Anda.')">
     <meta name="keywords" content="@yield('meta-keywords', 'IT Consultant, SaaS ERP, Software Development Indonesia, Sienative')">
-    <meta name="author" content="Sienative Digital Indonesia">
+    <meta name="author" content="Sienative Digital Indonesiaa">
 
     {{-- Favicon & Apple Touch Icon --}}
     <link rel="icon" type="image/png" href="{{ asset('SDI.png') }}">
