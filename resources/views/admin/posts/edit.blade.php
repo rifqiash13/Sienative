@@ -71,7 +71,7 @@
                                 <input id="featured_image" name="featured_image" type="file" class="sr-only" accept="image/*">
                             </label>
                         </div>
-                        <p class="text-xs text-slate-500">PNG, JPG, WEBP maksimal 2MB. Rasio 16:9 disarankan.</p>
+                        <p class="text-xs text-slate-500">PNG, JPG, WEBP maksimal 10MB. Rasio 16:9 disarankan.</p>
                     </div>
                 </div>
                 @error('featured_image') <p class="mt-1.5 text-xs text-red-500">{{ $message }}</p> @enderror

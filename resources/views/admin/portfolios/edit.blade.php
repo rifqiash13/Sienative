@@ -52,7 +52,7 @@
                     @endif
                     <div class="border-2 border-dashed border-slate-200 rounded-xl p-6 text-center hover:border-primary-300 transition">
                         <input type="file" name="image" accept="image/*" class="text-sm text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-primary-50 file:text-primary-600 hover:file:bg-primary-100">
-                        <p class="text-xs text-slate-400 mt-2">Kosongkan jika tidak ingin mengganti gambar (maks 2MB)</p>
+                        <p class="text-xs text-slate-400 mt-2">Kosongkan jika tidak ingin mengganti gambar (maks 10MB)</p>
                     </div>
                 </div>
 

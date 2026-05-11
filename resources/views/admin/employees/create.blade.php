@@ -38,7 +38,7 @@
                     <div class="border-2 border-dashed border-slate-200 rounded-xl p-6 text-center hover:border-primary-300 transition">
                         <svg class="w-10 h-10 text-slate-300 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
                         <input type="file" name="photo" accept="image/*" class="text-sm text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-primary-50 file:text-primary-600 hover:file:bg-primary-100">
-                        <p class="text-xs text-slate-400 mt-2">PNG, JPG, WEBP (maks 2MB)</p>
+                        <p class="text-xs text-slate-400 mt-2">PNG, JPG, WEBP (maks 10MB)</p>
                     </div>
                     @error('photo') <p class="text-xs text-red-500 mt-1">{{ $message }}</p> @enderror
                 </div>

@@ -57,9 +57,9 @@ class SettingController extends Controller
             if ($setting->type === 'image') {
                 if ($request->hasFile($setting->key)) {
                     $file = $request->file($setting->key);
-                    // Validate: max 2MB
-                    if ($file->getSize() > 2 * 1024 * 1024) {
-                        return back()->withErrors([$setting->key => 'Ukuran gambar maksimal 2MB.']);
+                    // Validate: max 10MB
+                    if ($file->getSize() > 10 * 1024 * 1024) {
+                        return back()->withErrors([$setting->key => 'Ukuran gambar maksimal 10MB.']);
                     }
                     // Convert to base64 data URI — no filesystem / symlink needed
                     $mime = $file->getMimeType();

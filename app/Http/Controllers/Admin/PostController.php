@@ -29,7 +29,7 @@ class PostController extends Controller
             'category' => 'nullable|string|max:255',
             'tags' => 'nullable|string',
             'author_name' => 'nullable|string|max:255',
-            'featured_image' => 'nullable|image|max:2048',
+            'featured_image' => 'nullable|image|max:10240',
             'is_published' => 'boolean',
             'published_at' => 'nullable|date',
         ]);
@@ -68,7 +68,7 @@ class PostController extends Controller
             'category' => 'nullable|string|max:255',
             'tags' => 'nullable|string',
             'author_name' => 'nullable|string|max:255',
-            'featured_image' => 'nullable|image|max:2048',
+            'featured_image' => 'nullable|image|max:10240',
             'is_published' => 'boolean',
             'published_at' => 'nullable|date',
         ]);

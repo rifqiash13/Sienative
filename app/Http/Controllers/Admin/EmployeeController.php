@@ -36,7 +36,7 @@ class EmployeeController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'position' => 'required|string|max:255',
-            'photo' => 'nullable|image|mimes:png,jpg,jpeg,webp|max:2048',
+            'photo' => 'nullable|image|mimes:png,jpg,jpeg,webp|max:10240',
             'linkedin_url' => 'nullable|url|max:255',
             'email' => 'nullable|email|max:255',
             'bio' => 'nullable|string',
@@ -71,7 +71,7 @@ class EmployeeController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'position' => 'required|string|max:255',
-            'photo' => 'nullable|image|mimes:png,jpg,jpeg,webp|max:2048',
+            'photo' => 'nullable|image|mimes:png,jpg,jpeg,webp|max:10240',
             'linkedin_url' => 'nullable|url|max:255',
             'email' => 'nullable|email|max:255',
             'bio' => 'nullable|string',

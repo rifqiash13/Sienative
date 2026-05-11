@@ -31,7 +31,7 @@ class ClientController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'logo' => 'required|image|mimes:png,jpg,jpeg,svg,webp|max:2048',
+            'logo' => 'required|image|mimes:png,jpg,jpeg,svg,webp|max:10240',
             'website_url' => 'nullable|url|max:255',
             'is_active' => 'boolean',
             'sort_order' => 'integer|min:0',
@@ -63,7 +63,7 @@ class ClientController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'logo' => 'nullable|image|mimes:png,jpg,jpeg,svg,webp|max:2048',
+            'logo' => 'nullable|image|mimes:png,jpg,jpeg,svg,webp|max:10240',
             'website_url' => 'nullable|url|max:255',
             'is_active' => 'boolean',
             'sort_order' => 'integer|min:0',

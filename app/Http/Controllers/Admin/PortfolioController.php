@@ -37,7 +37,7 @@ class PortfolioController extends Controller
             'project_url' => 'nullable|url',
             'sort_order' => 'integer',
             'is_active' => 'boolean',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
         ]);
 
         if ($request->hasFile('image')) {
@@ -69,7 +69,7 @@ class PortfolioController extends Controller
             'project_url' => 'nullable|url',
             'sort_order' => 'integer',
             'is_active' => 'boolean',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
         ]);
 
         if ($request->hasFile('image')) {
