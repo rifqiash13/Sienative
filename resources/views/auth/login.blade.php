@@ -24,7 +24,7 @@
                 @endphp
 
                 @if($companyLogo)
-                    <img src="{{ asset($companyLogo) }}" alt="{{ $companyName }}" class="h-12 object-contain drop-shadow-md shrink-0">
+                    <img src="{{ $companyLogo }}" alt="{{ $companyName }}" class="h-12 object-contain drop-shadow-md shrink-0">
                 @else
                     <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center shadow-lg shadow-primary-500/20 shrink-0">
                         <span class="text-white font-bold text-xl">{{ $initial }}</span>

@@ -57,8 +57,14 @@ class SettingController extends Controller
             if ($setting->type === 'image') {
                 if ($request->hasFile($setting->key)) {
                     $file = $request->file($setting->key);
-                    $path = $file->store('settings', 'public');
-                    $setting->update(['value' => '/storage/' . $path]);
+                    // Validate: max 2MB
+                    if ($file->getSize() > 2 * 1024 * 1024) {
+                        return back()->withErrors([$setting->key => 'Ukuran gambar maksimal 2MB.']);
+                    }
+                    // Convert to base64 data URI — no filesystem / symlink needed
+                    $mime = $file->getMimeType();
+                    $base64 = base64_encode(file_get_contents($file->getRealPath()));
+                    $setting->update(['value' => "data:{$mime};base64,{$base64}"]);
                 }
             } elseif ($request->has($setting->key)) {
                 $setting->update(['value' => $request->input($setting->key) ?? '']);
