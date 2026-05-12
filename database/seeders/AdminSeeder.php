@@ -2,27 +2,40 @@
 
 namespace Database\Seeders;
 
+use App\Models\User;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 
 class AdminSeeder extends Seeder
 {
+    /**
+     * Run the database seeds.
+     */
     public function run(): void
     {
-        $adminEmail = env('ADMIN_EMAIL', 'admin@sienative.co.id');
-        $adminPassword = env('ADMIN_PASSWORD', 'password');
+        $name = env('ADMIN_NAME', 'Sienative Admin');
+        $email = env('ADMIN_EMAIL', 'super.access.sdi@gmail.com');
+        $password = env('ADMIN_PASSWORD', 'Sienative123!');
 
-        // Delete existing admin to avoid conflicts
-        DB::table('users')->where('email', $adminEmail)->delete();
+        // Cek apakah user sudah ada berdasarkan email
+        $user = User::where('email', $email)->first();
 
-        // Insert using raw DB query with password_hash to avoid model cast double-hashing
-        DB::table('users')->insert([
-            'name' => 'Admin Sienative',
-            'email' => $adminEmail,
-            'role' => 'admin',
-            'password' => password_hash($adminPassword, PASSWORD_BCRYPT, ['cost' => 12]),
-            'created_at' => now(),
-            'updated_at' => now(),
-        ]);
+        if (!$user) {
+            User::create([
+                'name' => $name,
+                'email' => $email,
+                'password' => Hash::make($password),
+                'role' => 'admin',
+            ]);
+            $this->command->info("Admin user '{$email}' created successfully.");
+        } else {
+            // Update password jika sudah ada (opsional, untuk memastikan sinkron dengan .env)
+            $user->update([
+                'name' => $name,
+                'password' => Hash::make($password),
+                'role' => 'admin',
+            ]);
+            $this->command->info("Admin user '{$email}' updated successfully.");
+        }
     }
 }

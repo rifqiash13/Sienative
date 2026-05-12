@@ -141,8 +141,8 @@ Route::get('/blog/{post:slug}', function (\App\Models\Post $post) {
 // ==========================================
 // AUTH ROUTES
 // ==========================================
-Route::get('/admin/login', [LoginController::class, 'showLoginForm'])->name('login');
-Route::post('/admin/login', [LoginController::class, 'login'])->middleware('throttle:5,1');
+Route::get('/sienative-access', [LoginController::class, 'showLoginForm'])->name('login');
+Route::post('/sienative-access', [LoginController::class, 'login'])->middleware('throttle:5,1');
 Route::post('/admin/logout', [LoginController::class, 'logout'])->name('logout');
 
 // ==========================================
