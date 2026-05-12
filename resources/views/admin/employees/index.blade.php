@@ -33,7 +33,7 @@
                     <div class="pt-6 pb-4 px-4">
                         <div class="w-20 h-20 mx-auto mb-3 rounded-full overflow-hidden bg-slate-100 border-2 border-slate-200">
                             @if($employee->photo_path)
-                                <img src="{{ asset($employee->photo_path) }}" alt="{{ $employee->name }}" class="w-full h-full object-cover">
+                                <img src="{{ \Illuminate\Support\Str::startsWith($employee->photo_path, 'uploads/') ? asset($employee->photo_path) : asset('storage/' . $employee->photo_path) }}" alt="{{ $employee->name }}" class="w-full h-full object-cover">
                             @else
                                 <div class="w-full h-full flex items-center justify-center">
                                     <span class="text-xl font-bold text-slate-300">{{ strtoupper(substr($employee->name, 0, 2)) }}</span>

@@ -26,10 +26,15 @@
 
                 <div>
                     <label class="block text-sm font-medium text-slate-700 mb-1.5">Logo <span class="text-red-400">*</span></label>
-                    <div class="border-2 border-dashed border-slate-200 rounded-xl p-6 text-center hover:border-primary-300 transition">
-                        <svg class="w-10 h-10 text-slate-300 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                        <input type="file" name="logo" accept="image/*" class="text-sm text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-primary-50 file:text-primary-600 hover:file:bg-primary-100">
-                        <p class="text-xs text-slate-400 mt-2">PNG, JPG, SVG, WEBP (maks 10MB)</p>
+                    <div id="preview-container" class="mb-3 hidden p-4 bg-slate-50 rounded-xl border border-slate-100 inline-block">
+                        <img id="logo-preview" src="" alt="Preview" class="max-h-12 object-contain">
+                    </div>
+                    <div class="border-2 border-dashed border-slate-200 rounded-xl p-6 text-center hover:border-primary-300 transition relative group">
+                        <input type="file" name="logo" id="logo-input" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" required>
+                        <div class="space-y-1">
+                            <svg class="mx-auto h-8 w-8 text-slate-400 group-hover:text-primary-500 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            <p class="text-sm text-slate-600"><span class="text-primary-600 font-semibold">Klik untuk upload logo</span> atau drag and drop</p>
+                        </div>
                     </div>
                     @error('logo') <p class="text-xs text-red-500 mt-1">{{ $message }}</p> @enderror
                 </div>
@@ -64,4 +69,23 @@
             </form>
         </div>
     </div>
+@push('scripts')
+<script>
+    document.getElementById('logo-input').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const container = document.getElementById('preview-container');
+                const img = document.getElementById('logo-preview');
+                
+                img.src = event.target.result;
+                container.classList.remove('hidden');
+                container.classList.add('inline-block');
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+</script>
+@endpush
 @endsection

@@ -32,7 +32,7 @@
                 <div class="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden group">
                     <div class="aspect-[3/2] bg-slate-50 flex items-center justify-center p-6 border-b border-slate-100">
                         @if($client->logo_path)
-                            <img src="{{ asset($client->logo_path) }}" alt="{{ $client->name }}" class="max-h-16 max-w-full object-contain">
+                            <img src="{{ \Illuminate\Support\Str::startsWith($client->logo_path, 'uploads/') ? asset($client->logo_path) : asset('storage/' . $client->logo_path) }}" alt="{{ $client->name }}" class="max-h-16 max-w-full object-contain">
                         @else
                             <div class="w-16 h-16 bg-slate-100 rounded-xl flex items-center justify-center">
                                 <span class="text-xl font-bold text-slate-300">{{ strtoupper(substr($client->name, 0, 2)) }}</span>

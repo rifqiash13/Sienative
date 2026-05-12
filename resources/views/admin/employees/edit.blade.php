@@ -33,16 +33,23 @@
 
                 <div>
                     <label class="block text-sm font-medium text-slate-700 mb-1.5">Foto</label>
-                    @if($employee->photo_path)
-                        <div class="mb-3 inline-block">
-                            <div class="w-20 h-20 rounded-full overflow-hidden border-2 border-slate-200">
-                                <img src="{{ asset($employee->photo_path) }}" alt="{{ $employee->name }}" class="w-full h-full object-cover">
-                            </div>
+                    <div class="mb-3">
+                        <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-slate-200 bg-slate-50 flex items-center justify-center">
+                            @if($employee->photo_path)
+                                <img id="photo-preview" src="{{ \Illuminate\Support\Str::startsWith($employee->photo_path, 'uploads/') ? asset($employee->photo_path) : asset('storage/' . $employee->photo_path) }}" alt="{{ $employee->name }}" class="w-full h-full object-cover">
+                            @else
+                                <div id="photo-placeholder" class="text-slate-300 font-bold text-2xl">{{ strtoupper(substr($employee->name, 0, 1)) }}</div>
+                                <img id="photo-preview" src="" class="hidden w-full h-full object-cover">
+                            @endif
                         </div>
-                    @endif
-                    <div class="border-2 border-dashed border-slate-200 rounded-xl p-6 text-center hover:border-primary-300 transition">
-                        <input type="file" name="photo" accept="image/*" class="text-sm text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-primary-50 file:text-primary-600 hover:file:bg-primary-100">
-                        <p class="text-xs text-slate-400 mt-2">Kosongkan jika tidak ingin mengganti foto</p>
+                    </div>
+                    <div class="border-2 border-dashed border-slate-200 rounded-xl p-6 text-center hover:border-primary-300 transition group relative">
+                        <input type="file" name="photo" id="photo-input" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
+                        <div class="space-y-1">
+                            <svg class="mx-auto h-8 w-8 text-slate-400 group-hover:text-primary-500 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            <p class="text-sm text-slate-600"><span class="text-primary-600 font-semibold">Klik untuk ganti foto</span> atau drag and drop</p>
+                            <p class="text-[10px] text-slate-400">PNG, JPG up to 10MB</p>
+                        </div>
                     </div>
                     @error('photo') <p class="text-xs text-red-500 mt-1">{{ $message }}</p> @enderror
                 </div>
@@ -88,4 +95,24 @@
             </form>
         </div>
     </div>
+
+@push('scripts')
+<script>
+    document.getElementById('photo-input').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const preview = document.getElementById('photo-preview');
+                const placeholder = document.getElementById('photo-placeholder');
+                
+                preview.src = event.target.result;
+                preview.classList.remove('hidden');
+                if (placeholder) placeholder.classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+</script>
+@endpush
 @endsection

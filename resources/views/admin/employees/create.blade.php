@@ -35,10 +35,18 @@
 
                 <div>
                     <label class="block text-sm font-medium text-slate-700 mb-1.5">Foto</label>
-                    <div class="border-2 border-dashed border-slate-200 rounded-xl p-6 text-center hover:border-primary-300 transition">
-                        <svg class="w-10 h-10 text-slate-300 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-                        <input type="file" name="photo" accept="image/*" class="text-sm text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-primary-50 file:text-primary-600 hover:file:bg-primary-100">
-                        <p class="text-xs text-slate-400 mt-2">PNG, JPG, WEBP (maks 10MB)</p>
+                    <div id="preview-container" class="mb-3 hidden">
+                        <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-slate-200 bg-slate-50">
+                            <img id="photo-preview" src="" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <div class="border-2 border-dashed border-slate-200 rounded-xl p-6 text-center hover:border-primary-300 transition relative group">
+                        <input type="file" name="photo" id="photo-input" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" required>
+                        <div class="space-y-1">
+                            <svg class="mx-auto h-8 w-8 text-slate-400 group-hover:text-primary-500 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                            <p class="text-sm text-slate-600"><span class="text-primary-600 font-semibold">Klik untuk upload foto</span> atau drag and drop</p>
+                            <p class="text-[10px] text-slate-400">PNG, JPG up to 10MB</p>
+                        </div>
                     </div>
                     @error('photo') <p class="text-xs text-red-500 mt-1">{{ $message }}</p> @enderror
                 </div>
@@ -90,4 +98,22 @@
             </form>
         </div>
     </div>
+@push('scripts')
+<script>
+    document.getElementById('photo-input').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const container = document.getElementById('preview-container');
+                const img = document.getElementById('photo-preview');
+                
+                img.src = event.target.result;
+                container.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+</script>
+@endpush
 @endsection

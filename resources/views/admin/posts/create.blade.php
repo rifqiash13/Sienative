@@ -51,14 +51,21 @@
 
             <div>
                 <label for="featured_image" class="block text-sm font-medium text-slate-700 mb-1.5">Gambar Utama (Thumbnail)</label>
-                <div class="mt-1 flex justify-center px-6 py-8 border-2 border-slate-300 border-dashed rounded-xl bg-slate-50 hover:bg-slate-100 transition relative">
+                
+                <div id="preview-container" class="mb-4 hidden items-center gap-4 p-4 bg-slate-50 rounded-xl border border-slate-200">
+                    <img id="image-preview" src="" alt="Preview" class="w-24 h-16 object-cover rounded-lg shadow-sm border border-slate-200">
+                    <div>
+                        <p class="text-sm font-semibold text-slate-700">Pratinjau gambar baru</p>
+                        <p class="text-xs text-slate-500">Gambar yang Anda pilih akan muncul di sini.</p>
+                    </div>
+                </div>
+
+                <div class="mt-1 flex justify-center px-6 py-8 border-2 border-slate-300 border-dashed rounded-xl bg-slate-50 hover:bg-slate-100 transition relative group">
+                    <input id="featured_image" name="featured_image" type="file" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" accept="image/*">
                     <div class="space-y-1 text-center">
-                        <svg class="mx-auto h-12 w-12 text-slate-400" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true"><path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <svg class="mx-auto h-12 w-12 text-slate-400 group-hover:text-primary-500 transition" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true"><path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         <div class="flex text-sm text-slate-600 justify-center">
-                            <label for="featured_image" class="relative cursor-pointer bg-white rounded-md font-medium text-primary-600 hover:text-primary-500 focus-within:outline-none px-1">
-                                <span>Upload gambar</span>
-                                <input id="featured_image" name="featured_image" type="file" class="sr-only" accept="image/*">
-                            </label>
+                            <span class="text-primary-600 font-semibold">Upload gambar</span>
                         </div>
                         <p class="text-xs text-slate-500">PNG, JPG, WEBP maksimal 10MB. Rasio 16:9 disarankan.</p>
                     </div>
@@ -121,6 +128,23 @@
         .catch( error => {
             console.error( error );
         } );
+
+    // Image Preview logic
+    document.getElementById('featured_image').addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const container = document.getElementById('preview-container');
+                const img = document.getElementById('image-preview');
+                
+                img.src = event.target.result;
+                container.classList.remove('hidden');
+                container.classList.add('flex');
+            };
+            reader.readAsDataURL(file);
+        }
+    });
 </script>
 <style>
 /* Custom CKEditor Height */
