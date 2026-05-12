@@ -24,31 +24,32 @@ class PostController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'title' => 'required|string|max:255',
             'excerpt' => 'nullable|string',
             'content' => 'required|string',
             'category' => 'nullable|string|max:255',
             'tags' => 'nullable|string',
             'author_name' => 'nullable|string|max:255',
-            'featured_image' => 'nullable|image|max:10240',
+            'featured_image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
             'is_published' => 'boolean',
             'published_at' => 'nullable|date',
         ]);
 
-        $data = $request->except(['featured_image', 'tags']);
-        
-        $data['slug'] = Str::slug($request->title);
-        $data['tags'] = $request->tags ? array_map('trim', explode(',', $request->tags)) : null;
-        $data['author_name'] = $request->author_name ?? 'Admin Sienative';
-        $data['is_published'] = $request->has('is_published');
-        $data['published_at'] = $request->published_at ? \Carbon\Carbon::parse($request->published_at) : null;
+        $validated['slug'] = Str::slug($request->title);
+        $validated['tags'] = $request->tags ? array_map('trim', explode(',', $request->tags)) : null;
+        $validated['author_name'] = $request->author_name ?? 'Admin Sienative';
+        $validated['is_published'] = $request->has('is_published');
+        $validated['published_at'] = $request->published_at ? \Carbon\Carbon::parse($request->published_at) : null;
 
         if ($request->hasFile('featured_image')) {
-            $data['featured_image'] = ImageHelper::uploadAndCompress($request->file('featured_image'), 'posts');
+            $path = ImageHelper::uploadAndCompress($request->file('featured_image'), 'posts');
+            if ($path) {
+                $validated['featured_image'] = $path;
+            }
         }
 
-        Post::create($data);
+        Post::create($validated);
 
         return redirect()->route('admin.posts.index')->with('success', 'Artikel berhasil ditambahkan.');
     }
@@ -60,37 +61,37 @@ class PostController extends Controller
 
     public function update(Request $request, Post $post)
     {
-        $request->validate([
+        $validated = $request->validate([
             'title' => 'required|string|max:255',
             'excerpt' => 'nullable|string',
             'content' => 'required|string',
             'category' => 'nullable|string|max:255',
             'tags' => 'nullable|string',
             'author_name' => 'nullable|string|max:255',
-            'featured_image' => 'nullable|image|max:10240',
+            'featured_image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
             'is_published' => 'boolean',
             'published_at' => 'nullable|date',
         ]);
 
-        $data = $request->except(['featured_image', 'tags']);
-        
-        // Update slug only if title changes
         if ($request->title !== $post->title) {
-            $data['slug'] = Str::slug($request->title);
+            $validated['slug'] = Str::slug($request->title);
         }
 
-        $data['tags'] = $request->tags ? array_map('trim', explode(',', $request->tags)) : null;
-        $data['is_published'] = $request->has('is_published');
-        $data['published_at'] = $request->published_at ? \Carbon\Carbon::parse($request->published_at) : null;
+        $validated['tags'] = $request->tags ? array_map('trim', explode(',', $request->tags)) : null;
+        $validated['is_published'] = $request->has('is_published');
+        $validated['published_at'] = $request->published_at ? \Carbon\Carbon::parse($request->published_at) : null;
 
         if ($request->hasFile('featured_image')) {
-            if ($post->featured_image) {
-                Storage::disk('public')->delete($post->featured_image);
+            $path = ImageHelper::uploadAndCompress($request->file('featured_image'), 'posts');
+            if ($path) {
+                if ($post->featured_image) {
+                    Storage::disk('public')->delete($post->featured_image);
+                }
+                $validated['featured_image'] = $path;
             }
-            $data['featured_image'] = ImageHelper::uploadAndCompress($request->file('featured_image'), 'posts');
         }
 
-        $post->update($data);
+        $post->update($validated);
 
         return redirect()->route('admin.posts.index')->with('success', 'Artikel berhasil diperbarui.');
     }

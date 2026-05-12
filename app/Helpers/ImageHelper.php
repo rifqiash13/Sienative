@@ -75,8 +75,8 @@ class ImageHelper
         imagedestroy($image);
 
         // Save to public disk
-        Storage::disk('public')->put($path, $compressedData);
+        $success = Storage::disk('public')->put($path, $compressedData);
 
-        return $path;
+        return $success ? $path : false;
     }
 }
