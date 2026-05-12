@@ -11,8 +11,16 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('talent', function (Blueprint $table) {
+        Schema::create('talents', function (Blueprint $table) {
             $table->id();
+            $table->string('name');
+            $table->string('role')->nullable();
+            $table->string('portfolio_url')->nullable();
+            $table->string('phone')->nullable();
+            $table->decimal('rate', 15, 2)->default(0);
+            $table->decimal('rating', 3, 2)->default(0);
+            $table->text('notes')->nullable();
+            $table->boolean('is_available')->default(true);
             $table->timestamps();
         });
     }
@@ -22,6 +30,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('talent');
+        Schema::dropIfExists('talents');
     }
 };
