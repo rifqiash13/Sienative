@@ -14,7 +14,7 @@
         @endphp
         
         @if($companyLogo)
-            <img src="{{ $companyLogo }}" alt="{{ $companyName }}" class="h-8 object-contain shrink-0">
+            <img src="{{ \Illuminate\Support\Str::startsWith($companyLogo, 'data:') ? $companyLogo : asset('storage/' . $companyLogo) }}" alt="{{ $companyName }}" class="h-8 object-contain shrink-0">
         @else
             <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center shrink-0">
                 <span class="text-white font-bold text-base">{{ $initial }}</span>

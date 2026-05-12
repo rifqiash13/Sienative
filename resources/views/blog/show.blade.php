@@ -6,7 +6,7 @@
 @section('og-title', $post->title)
 @section('og-description', Str::limit(strip_tags($post->excerpt ?: $post->content), 150))
 @if($post->featured_image)
-    @section('og-image', asset($post->featured_image))
+    @section('og-image', \Illuminate\Support\Str::startsWith($post->featured_image, 'uploads/') ? asset($post->featured_image) : asset('storage/' . $post->featured_image))
 @endif
 @section('canonical', route('blog.show', $post->slug))
 
@@ -54,7 +54,7 @@
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             @if($post->featured_image)
                 <div class="rounded-3xl overflow-hidden shadow-lg mb-12 border border-slate-100">
-                    <img src="{{ asset($post->featured_image) }}" alt="{{ $post->title }}" class="w-full h-auto aspect-[21/9] object-cover">
+                    <img src="{{ \Illuminate\Support\Str::startsWith($post->featured_image, 'uploads/') ? asset($post->featured_image) : asset('storage/' . $post->featured_image) }}" alt="{{ $post->title }}" class="w-full h-auto aspect-[21/9] object-cover">
                 </div>
             @endif
 
@@ -107,7 +107,7 @@
                         <a href="{{ route('blog.show', $related->slug) }}" class="group block">
                             <div class="aspect-[16/10] rounded-2xl overflow-hidden mb-4 bg-slate-200">
                                 @if($related->featured_image)
-                                    <img src="{{ asset($related->featured_image) }}" alt="{{ $related->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                    <img src="{{ \Illuminate\Support\Str::startsWith($related->featured_image, 'uploads/') ? asset($related->featured_image) : asset('storage/' . $related->featured_image) }}" alt="{{ $related->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                                 @endif
                             </div>
                             @if($related->category)

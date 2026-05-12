@@ -12,7 +12,7 @@
                 <div class="flex flex-col items-center justify-center py-4 px-6 rounded-xl hover:bg-slate-50 transition-colors duration-300 group">
                     @if($client->logo_path)
                         <div class="w-16 h-16 rounded-2xl bg-slate-50 group-hover:bg-primary-50 border border-slate-200 group-hover:border-primary-200 flex items-center justify-center mb-2 transition-all duration-300 overflow-hidden p-2">
-                            <img src="{{ asset($client->logo_path) }}" alt="{{ $client->name }}" class="max-w-full max-h-full object-contain">
+                            <img src="{{ \Illuminate\Support\Str::startsWith($client->logo_path, 'uploads/') ? asset($client->logo_path) : asset('storage/' . $client->logo_path) }}" alt="{{ $client->name }}" class="max-w-full max-h-full object-contain">
                         </div>
                     @else
                         <div class="w-16 h-16 rounded-2xl bg-slate-100 group-hover:bg-primary-50 border border-slate-200 group-hover:border-primary-200 flex items-center justify-center mb-2 transition-all duration-300">

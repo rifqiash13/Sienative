@@ -34,7 +34,7 @@
                                     @elseif($setting->type === 'image')
                                         @if($setting->value)
                                             <div class="mb-2">
-                                                <img src="{{ $setting->value }}" alt="Preview" class="h-16 rounded object-contain border border-slate-200 bg-slate-50 p-1">
+                                                <img src="{{ \Illuminate\Support\Str::startsWith($setting->value, 'data:') ? $setting->value : asset('storage/' . $setting->value) }}" alt="Preview" class="h-16 rounded object-contain border border-slate-200 bg-slate-50 p-1">
                                             </div>
                                         @endif
                                         <input type="file" id="{{ $setting->key }}" name="{{ $setting->key }}" accept="image/*"

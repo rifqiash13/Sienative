@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Employee;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 
 class EmployeeController extends Controller
 {
@@ -45,10 +45,7 @@ class EmployeeController extends Controller
         ]);
 
         if ($request->hasFile('photo')) {
-            $file = $request->file('photo');
-            $filename = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('uploads/employees'), $filename);
-            $validated['photo_path'] = 'uploads/employees/' . $filename;
+            $validated['photo_path'] = $request->file('photo')->store('employees', 'public');
         }
 
         $validated['is_active'] = $request->boolean('is_active');
@@ -80,13 +77,10 @@ class EmployeeController extends Controller
         ]);
 
         if ($request->hasFile('photo')) {
-            if ($employee->photo_path && File::exists(public_path($employee->photo_path))) {
-                File::delete(public_path($employee->photo_path));
+            if ($employee->photo_path) {
+                Storage::disk('public')->delete($employee->photo_path);
             }
-            $file = $request->file('photo');
-            $filename = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('uploads/employees'), $filename);
-            $validated['photo_path'] = 'uploads/employees/' . $filename;
+            $validated['photo_path'] = $request->file('photo')->store('employees', 'public');
         }
 
         $validated['is_active'] = $request->boolean('is_active');
@@ -100,8 +94,8 @@ class EmployeeController extends Controller
 
     public function destroy(Employee $employee)
     {
-        if ($employee->photo_path && File::exists(public_path($employee->photo_path))) {
-            File::delete(public_path($employee->photo_path));
+        if ($employee->photo_path) {
+            Storage::disk('public')->delete($employee->photo_path);
         }
 
         $employee->delete();

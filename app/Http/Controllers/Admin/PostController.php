@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Post;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Storage;
 
 class PostController extends Controller
 {
@@ -43,10 +44,7 @@ class PostController extends Controller
         $data['published_at'] = $request->published_at ? \Carbon\Carbon::parse($request->published_at) : null;
 
         if ($request->hasFile('featured_image')) {
-            $file = $request->file('featured_image');
-            $filename = time() . '_' . Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)) . '.' . $file->getClientOriginalExtension();
-            $file->move(public_path('uploads/posts'), $filename);
-            $data['featured_image'] = 'uploads/posts/' . $filename;
+            $data['featured_image'] = $request->file('featured_image')->store('posts', 'public');
         }
 
         Post::create($data);
@@ -85,15 +83,10 @@ class PostController extends Controller
         $data['published_at'] = $request->published_at ? \Carbon\Carbon::parse($request->published_at) : null;
 
         if ($request->hasFile('featured_image')) {
-            // Delete old image
-            if ($post->featured_image && file_exists(public_path($post->featured_image))) {
-                unlink(public_path($post->featured_image));
+            if ($post->featured_image) {
+                Storage::disk('public')->delete($post->featured_image);
             }
-
-            $file = $request->file('featured_image');
-            $filename = time() . '_' . Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)) . '.' . $file->getClientOriginalExtension();
-            $file->move(public_path('uploads/posts'), $filename);
-            $data['featured_image'] = 'uploads/posts/' . $filename;
+            $data['featured_image'] = $request->file('featured_image')->store('posts', 'public');
         }
 
         $post->update($data);
@@ -103,8 +96,8 @@ class PostController extends Controller
 
     public function destroy(Post $post)
     {
-        if ($post->featured_image && file_exists(public_path($post->featured_image))) {
-            unlink(public_path($post->featured_image));
+        if ($post->featured_image) {
+            Storage::disk('public')->delete($post->featured_image);
         }
 
         $post->delete();

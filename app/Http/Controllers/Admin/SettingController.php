@@ -61,10 +61,8 @@ class SettingController extends Controller
                     if ($file->getSize() > 10 * 1024 * 1024) {
                         return back()->withErrors([$setting->key => 'Ukuran gambar maksimal 10MB.']);
                     }
-                    // Convert to base64 data URI — no filesystem / symlink needed
-                    $mime = $file->getMimeType();
-                    $base64 = base64_encode(file_get_contents($file->getRealPath()));
-                    $setting->update(['value' => "data:{$mime};base64,{$base64}"]);
+                    $path = $file->store('settings', 'public');
+                    $setting->update(['value' => $path]);
                 }
             } elseif ($request->has($setting->key)) {
                 $setting->update(['value' => $request->input($setting->key) ?? '']);

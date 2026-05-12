@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Client;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 
 class ClientController extends Controller
 {
@@ -38,10 +38,7 @@ class ClientController extends Controller
         ]);
 
         if ($request->hasFile('logo')) {
-            $file = $request->file('logo');
-            $filename = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('uploads/clients'), $filename);
-            $validated['logo_path'] = 'uploads/clients/' . $filename;
+            $validated['logo_path'] = $request->file('logo')->store('clients', 'public');
         }
 
         $validated['is_active'] = $request->boolean('is_active');
@@ -70,14 +67,10 @@ class ClientController extends Controller
         ]);
 
         if ($request->hasFile('logo')) {
-            // Delete old logo
-            if ($client->logo_path && File::exists(public_path($client->logo_path))) {
-                File::delete(public_path($client->logo_path));
+            if ($client->logo_path) {
+                Storage::disk('public')->delete($client->logo_path);
             }
-            $file = $request->file('logo');
-            $filename = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('uploads/clients'), $filename);
-            $validated['logo_path'] = 'uploads/clients/' . $filename;
+            $validated['logo_path'] = $request->file('logo')->store('clients', 'public');
         }
 
         $validated['is_active'] = $request->boolean('is_active');
@@ -91,8 +84,8 @@ class ClientController extends Controller
 
     public function destroy(Client $client)
     {
-        if ($client->logo_path && File::exists(public_path($client->logo_path))) {
-            File::delete(public_path($client->logo_path));
+        if ($client->logo_path) {
+            Storage::disk('public')->delete($client->logo_path);
         }
 
         $client->delete();

@@ -41,10 +41,7 @@ class PortfolioController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-            $file = $request->file('image');
-            $filename = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('uploads/portfolios'), $filename);
-            $validated['image_path'] = 'uploads/portfolios/' . $filename;
+            $validated['image_path'] = $request->file('image')->store('portfolios', 'public');
         }
 
         $validated['is_active'] = $request->boolean('is_active');
@@ -73,13 +70,10 @@ class PortfolioController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-            if ($portfolio->image_path && file_exists(public_path($portfolio->image_path))) {
-                unlink(public_path($portfolio->image_path));
+            if ($portfolio->image_path) {
+                Storage::disk('public')->delete($portfolio->image_path);
             }
-            $file = $request->file('image');
-            $filename = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('uploads/portfolios'), $filename);
-            $validated['image_path'] = 'uploads/portfolios/' . $filename;
+            $validated['image_path'] = $request->file('image')->store('portfolios', 'public');
         }
 
         $validated['is_active'] = $request->boolean('is_active');
@@ -91,8 +85,8 @@ class PortfolioController extends Controller
 
     public function destroy(Portfolio $portfolio)
     {
-        if ($portfolio->image_path && file_exists(public_path($portfolio->image_path))) {
-            unlink(public_path($portfolio->image_path));
+        if ($portfolio->image_path) {
+            Storage::disk('public')->delete($portfolio->image_path);
         }
         $portfolio->delete();
 
