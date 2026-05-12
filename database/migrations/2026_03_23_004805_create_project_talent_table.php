@@ -14,8 +14,8 @@ return new class extends Migration
         if (!Schema::hasTable('project_talent')) {
             Schema::create('project_talent', function (Blueprint $table) {
                 $table->id();
-                $table->foreignId('project_id')->constrained()->onDelete('cascade');
-                $table->foreignId('talent_id')->constrained()->onDelete('cascade');
+                $table->foreignId('project_id')->constrained('projects')->onDelete('cascade');
+                $table->foreignId('talent_id')->constrained('talents')->onDelete('cascade');
                 $table->string('status')->default('active');
                 $table->timestamps();
             });
