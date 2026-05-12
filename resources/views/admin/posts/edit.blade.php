@@ -53,7 +53,7 @@
                 <label for="featured_image" class="block text-sm font-medium text-slate-700 mb-2">Gambar Utama (Thumbnail)</label>
                 
                 <div id="preview-container" class="mb-4 {{ $post->featured_image ? 'flex' : 'hidden' }} items-center gap-4 p-4 bg-slate-50 rounded-xl border border-slate-200">
-                    <img id="image-preview" src="{{ $post->featured_image ? (\Illuminate\Support\Str::startsWith($post->featured_image, 'uploads/') ? asset($post->featured_image) : asset('storage/' . $post->featured_image)) : '' }}" alt="Preview" class="w-24 h-16 object-cover rounded-lg shadow-sm border border-slate-200">
+                    <img id="image-preview" src="{{ \App\Helpers\ImageHelper::getImageUrl($post->featured_image) }}" alt="Preview" class="w-24 h-16 object-cover rounded-lg shadow-sm border border-slate-200">
                     <div>
                         <p class="text-sm font-semibold text-slate-700" id="preview-label">{{ $post->featured_image ? 'Gambar saat ini' : 'Pratinjau gambar baru' }}</p>
                         <p class="text-xs text-slate-500">Pilih gambar baru di bawah jika ingin mengganti.</p>

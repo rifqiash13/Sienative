@@ -33,7 +33,7 @@
                                             class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-primary-500 focus:ring-1 focus:ring-primary-500 transition resize-none">{{ $setting->value }}</textarea>
                                     @elseif($setting->type === 'image')
                                         <div class="mb-2 {{ $setting->value ? 'block' : 'hidden' }}" id="preview-container-{{ $setting->key }}">
-                                            <img id="preview-{{ $setting->key }}" src="{{ $setting->value ? (\Illuminate\Support\Str::startsWith($setting->value, 'uploads/') ? asset($setting->value) : asset('storage/' . $setting->value)) : '' }}" alt="Preview" class="h-16 rounded object-contain border border-slate-200 bg-slate-50 p-1">
+                                            <img id="preview-{{ $setting->key }}" src="{{ \App\Helpers\ImageHelper::getImageUrl($setting->value) }}" alt="Preview" class="h-16 rounded object-contain border border-slate-200 bg-slate-50 p-1">
                                         </div>
                                         <input type="file" id="{{ $setting->key }}" name="{{ $setting->key }}" accept="image/*"
                                             onchange="previewImage(this, '{{ $setting->key }}')"

@@ -22,7 +22,7 @@
                 @endphp
                 
                 @if($companyLogo)
-                    <img src="{{ (\Illuminate\Support\Str::startsWith($companyLogo, 'data:') || \Illuminate\Support\Str::startsWith($companyLogo, 'uploads/')) ? asset($companyLogo) : asset('storage/' . $companyLogo) }}" alt="{{ $companyName }}" class="h-10 object-contain drop-shadow-md shrink-0">
+                    <img src="{{ \App\Helpers\ImageHelper::getImageUrl($companyLogo) }}" alt="{{ $companyName }}" class="h-10 object-contain drop-shadow-md shrink-0">
                 @else
                     <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center shadow-lg shadow-primary-500/20 group-hover:shadow-primary-500/40 transition-shadow shrink-0">
                         <span class="text-white font-bold text-lg">{{ $initial }}</span>
