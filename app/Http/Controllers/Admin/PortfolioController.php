@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Portfolio;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use App\Helpers\ImageHelper;
 
 class PortfolioController extends Controller
 {
@@ -41,7 +42,7 @@ class PortfolioController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-            $validated['image_path'] = $request->file('image')->store('portfolios', 'public');
+            $validated['image_path'] = ImageHelper::uploadAndCompress($request->file('image'), 'portfolios');
         }
 
         $validated['is_active'] = $request->boolean('is_active');
@@ -73,7 +74,7 @@ class PortfolioController extends Controller
             if ($portfolio->image_path) {
                 Storage::disk('public')->delete($portfolio->image_path);
             }
-            $validated['image_path'] = $request->file('image')->store('portfolios', 'public');
+            $validated['image_path'] = ImageHelper::uploadAndCompress($request->file('image'), 'portfolios');
         }
 
         $validated['is_active'] = $request->boolean('is_active');

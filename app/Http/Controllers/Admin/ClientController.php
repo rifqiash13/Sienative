@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Client;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use App\Helpers\ImageHelper;
 
 class ClientController extends Controller
 {
@@ -38,7 +39,7 @@ class ClientController extends Controller
         ]);
 
         if ($request->hasFile('logo')) {
-            $validated['logo_path'] = $request->file('logo')->store('clients', 'public');
+            $validated['logo_path'] = ImageHelper::uploadAndCompress($request->file('logo'), 'clients');
         }
 
         $validated['is_active'] = $request->boolean('is_active');
@@ -70,7 +71,7 @@ class ClientController extends Controller
             if ($client->logo_path) {
                 Storage::disk('public')->delete($client->logo_path);
             }
-            $validated['logo_path'] = $request->file('logo')->store('clients', 'public');
+            $validated['logo_path'] = ImageHelper::uploadAndCompress($request->file('logo'), 'clients');
         }
 
         $validated['is_active'] = $request->boolean('is_active');

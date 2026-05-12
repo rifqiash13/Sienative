@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Employee;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use App\Helpers\ImageHelper;
 
 class EmployeeController extends Controller
 {
@@ -45,7 +46,7 @@ class EmployeeController extends Controller
         ]);
 
         if ($request->hasFile('photo')) {
-            $validated['photo_path'] = $request->file('photo')->store('employees', 'public');
+            $validated['photo_path'] = ImageHelper::uploadAndCompress($request->file('photo'), 'employees');
         }
 
         $validated['is_active'] = $request->boolean('is_active');
@@ -80,7 +81,7 @@ class EmployeeController extends Controller
             if ($employee->photo_path) {
                 Storage::disk('public')->delete($employee->photo_path);
             }
-            $validated['photo_path'] = $request->file('photo')->store('employees', 'public');
+            $validated['photo_path'] = ImageHelper::uploadAndCompress($request->file('photo'), 'employees');
         }
 
         $validated['is_active'] = $request->boolean('is_active');

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
 use Illuminate\Http\Request;
+use App\Helpers\ImageHelper;
 
 class SettingController extends Controller
 {
@@ -58,10 +59,7 @@ class SettingController extends Controller
                 if ($request->hasFile($setting->key)) {
                     $file = $request->file($setting->key);
                     // Validate: max 10MB
-                    if ($file->getSize() > 10 * 1024 * 1024) {
-                        return back()->withErrors([$setting->key => 'Ukuran gambar maksimal 10MB.']);
-                    }
-                    $path = $file->store('settings', 'public');
+                    $path = ImageHelper::uploadAndCompress($file, 'settings');
                     $setting->update(['value' => $path]);
                 }
             } elseif ($request->has($setting->key)) {

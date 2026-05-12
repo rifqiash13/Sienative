@@ -7,6 +7,7 @@ use App\Models\Post;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
+use App\Helpers\ImageHelper;
 
 class PostController extends Controller
 {
@@ -44,7 +45,7 @@ class PostController extends Controller
         $data['published_at'] = $request->published_at ? \Carbon\Carbon::parse($request->published_at) : null;
 
         if ($request->hasFile('featured_image')) {
-            $data['featured_image'] = $request->file('featured_image')->store('posts', 'public');
+            $data['featured_image'] = ImageHelper::uploadAndCompress($request->file('featured_image'), 'posts');
         }
 
         Post::create($data);
@@ -86,7 +87,7 @@ class PostController extends Controller
             if ($post->featured_image) {
                 Storage::disk('public')->delete($post->featured_image);
             }
-            $data['featured_image'] = $request->file('featured_image')->store('posts', 'public');
+            $data['featured_image'] = ImageHelper::uploadAndCompress($request->file('featured_image'), 'posts');
         }
 
         $post->update($data);
