@@ -7,6 +7,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    {{-- Favicon --}}
+    <link rel="icon" type="image/png" href="{{ asset('SDI.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('SDI.png') }}">
+
     @vite(['resources/css/app.css'])
 </head>
 <body class="bg-slate-100 font-sans antialiased overflow-x-hidden">

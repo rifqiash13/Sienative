@@ -7,6 +7,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    {{-- Favicon --}}
+    <link rel="icon" type="image/png" href="{{ asset('SDI.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('SDI.png') }}">
+
     @vite(['resources/css/app.css'])
 </head>
 <body class="bg-slate-50 font-sans antialiased min-h-screen flex items-center justify-center p-4">
@@ -24,7 +29,7 @@
                 @endphp
 
                 @if($companyLogo)
-                    <img src="{{ $companyLogo }}" alt="{{ $companyName }}" class="h-12 object-contain drop-shadow-md shrink-0">
+                    <img src="{{ \Illuminate\Support\Str::startsWith($companyLogo, 'data:') ? $companyLogo : asset('storage/' . $companyLogo) }}" alt="{{ $companyName }}" class="h-12 object-contain drop-shadow-md shrink-0">
                 @else
                     <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center shadow-lg shadow-primary-500/20 shrink-0">
                         <span class="text-white font-bold text-xl">{{ $initial }}</span>
