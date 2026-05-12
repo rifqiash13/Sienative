@@ -9,8 +9,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
     {{-- Favicon --}}
-    <link rel="icon" type="image/png" href="{{ asset('SDI.png') }}">
-    <link rel="apple-touch-icon" href="{{ asset('SDI.png') }}">
+    @php
+        $companyLogo = \App\Models\Setting::get('company_logo');
+        $companyLogoUrl = $companyLogo ? \App\Helpers\ImageHelper::getImageUrl($companyLogo) : asset('SDI.png');
+    @endphp
+    <link rel="icon" type="image/png" href="{{ $companyLogoUrl }}">
+    <link rel="apple-touch-icon" href="{{ $companyLogoUrl }}">
+    <link rel="shortcut icon" href="{{ $companyLogoUrl }}">
 
     @vite(['resources/css/app.css'])
 </head>

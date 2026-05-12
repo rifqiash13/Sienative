@@ -4,15 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    @php
+        $companyName = \App\Models\Setting::get('company_name', 'Sienative Digital Indonesia');
+        $companyLogo = \App\Models\Setting::get('company_logo');
+        $companyLogoUrl = $companyLogo ? \App\Helpers\ImageHelper::getImageUrl($companyLogo) : asset('SDI.png');
+        $metaDesc = \App\Models\Setting::get('company_description', 'Sienative Digital Indonesia - Solusi IT Consulting dan SaaS ERP Solutions untuk pertumbuhan bisnis Anda.');
+    @endphp
+
     {{-- SEO Dasar --}}
-    <title>@yield('title', config('app.name', 'Sienative Digital Indonesia'))</title>
-    <meta name="description" content="@yield('meta-description', 'Sienative Digital Indonesia - Solusi IT Consulting dan SaaS ERP Solutions untuk pertumbuhan bisnis Anda.')">
+    <title>@yield('title', $companyName)</title>
+    <meta name="description" content="@yield('meta-description', $metaDesc)">
     <meta name="keywords" content="@yield('meta-keywords', 'IT Consultant, SaaS ERP, Software Development Indonesia, Sienative')">
-    <meta name="author" content="Sienative Digital Indonesia">
+    <meta name="author" content="{{ $companyName }}">
 
     {{-- Favicon & Apple Touch Icon --}}
-    <link rel="icon" type="image/png" href="{{ asset('SDI.png') }}">
-    <link rel="apple-touch-icon" href="{{ asset('SDI.png') }}">
+    <link rel="icon" type="image/png" href="{{ $companyLogoUrl }}">
+    <link rel="apple-touch-icon" href="{{ $companyLogoUrl }}">
+    <link rel="shortcut icon" href="{{ $companyLogoUrl }}">
 
     {{-- Canonical URL --}}
     <link rel="canonical" href="@yield('canonical', url()->current())">
@@ -20,16 +28,16 @@
     {{-- Open Graph (Facebook/WhatsApp) --}}
     <meta property="og:type" content="@yield('og-type', 'website')">
     <meta property="og:url" content="@yield('og-url', url()->current())">
-    <meta property="og:title" content="@yield('og-title', config('app.name', 'Sienative Digital Indonesia'))">
-    <meta property="og:description" content="@yield('og-description', 'Sienative Digital Indonesia - Solusi IT Consulting dan SaaS ERP Solutions untuk pertumbuhan bisnis Anda.')">
-    <meta property="og:image" content="@yield('og-image', asset('SDI.png'))">
-    <meta property="og:site_name" content="{{ config('app.name', 'Sienative Digital Indonesia') }}">
+    <meta property="og:title" content="@yield('og-title', $companyName)">
+    <meta property="og:description" content="@yield('og-description', $metaDesc)">
+    <meta property="og:image" content="@yield('og-image', $companyLogoUrl)">
+    <meta property="og:site_name" content="{{ $companyName }}">
 
     {{-- Twitter Card --}}
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="@yield('og-title', config('app.name', 'Sienative Digital Indonesia'))">
-    <meta name="twitter:description" content="@yield('og-description', 'Sienative Digital Indonesia - Solusi IT Consulting dan SaaS ERP Solutions untuk pertumbuhan bisnis Anda.')">
-    <meta name="twitter:image" content="@yield('og-image', asset('SDI.png'))">
+    <meta name="twitter:title" content="@yield('og-title', $companyName)">
+    <meta name="twitter:description" content="@yield('og-description', $metaDesc)">
+    <meta name="twitter:image" content="@yield('og-image', $companyLogoUrl)">
 
     {{-- Fonts --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
