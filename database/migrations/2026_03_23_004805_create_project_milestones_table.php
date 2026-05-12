@@ -14,6 +14,11 @@ return new class extends Migration
         if (!Schema::hasTable('project_milestones')) {
             Schema::create('project_milestones', function (Blueprint $table) {
                 $table->id();
+                $table->foreignId('project_id')->constrained()->onDelete('cascade');
+                $table->string('title');
+                $table->string('status')->default('pending');
+                $table->date('due_date')->nullable();
+                $table->integer('order')->default(0);
                 $table->timestamps();
             });
         }
