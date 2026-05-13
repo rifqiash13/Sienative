@@ -1,61 +1,80 @@
 {{-- Why Us Section --}}
-<section id="why-us" class="relative py-24 lg:py-32 overflow-hidden bg-slate-50">
-    <div class="absolute inset-0 dot-pattern opacity-20"></div>
+<section id="why-us" class="relative py-24 lg:py-32 overflow-hidden bg-white">
+    <div class="absolute inset-0 dot-pattern opacity-10"></div>
+    <div class="absolute top-1/2 left-0 w-96 h-96 bg-primary-100/30 rounded-full blur-3xl -translate-x-1/2"></div>
 
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-16" data-animate>
-            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-50 text-xs font-medium text-primary-600 mb-6 border border-primary-100">
+        <div class="text-center max-w-3xl mx-auto mb-20" data-animate>
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-50 text-xs font-bold text-primary-600 mb-6 border border-primary-100 uppercase tracking-widest">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-                Mengapa Kami
+                Diferensiasi Sienative
             </div>
-            <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mb-4">Keunggulan <span class="gradient-text-blue">Sienative</span></h2>
-            <div class="section-line mx-auto mb-6"></div>
-            <p class="text-slate-500">Apa yang membuat kami berbeda dari yang lain dan menjadi partner terpercaya Anda.</p>
+            <h2 class="text-3xl sm:text-5xl font-extrabold text-slate-900 mb-6 leading-tight">Mengapa Bisnis yang Serius<br><span class="gradient-text-blue">Memilih Sienative?</span></h2>
+            <div class="section-line mx-auto mb-8"></div>
+            <p class="text-lg text-slate-600">Ada banyak penyedia IT di luar sana. Ini yang membedakan kami — bukan klaim, melainkan cara kerja nyata yang Anda rasakan setiap hari.</p>
         </div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div class="text-center" data-animate>
-                <div class="w-20 h-20 rounded-3xl bg-primary-50 border border-primary-100 flex items-center justify-center mx-auto mb-6">
-                    <svg class="w-10 h-10 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
+            {{-- Point 1 --}}
+            <div class="group" data-animate>
+                <div class="w-16 h-16 rounded-2xl bg-slate-50 flex items-center justify-center mb-6 group-hover:bg-primary-600 group-hover:text-white transition-all duration-300 border border-slate-100 group-hover:border-primary-600 shadow-sm group-hover:shadow-xl group-hover:shadow-primary-600/20">
+                    <svg class="w-8 h-8 text-primary-600 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
                 </div>
-                <h3 class="text-lg font-bold text-slate-800 mb-3">Teknologi Terkini</h3>
-                <p class="text-sm text-slate-500 leading-relaxed">Kami menggunakan stack teknologi modern dan mengikuti best practice untuk menghasilkan solusi yang optimal.</p>
+                <h3 class="text-xl font-bold text-slate-900 mb-4">1. End-to-End, Satu Mitra.</h3>
+                <p class="text-slate-600 leading-relaxed text-sm">Dari jaringan, server, cloud, DevOps, hingga aplikasi — semuanya kami tangani. Anda tidak perlu koordinasi dengan 5 vendor berbeda. Satu titik kontak, satu akuntabilitas, nol kebingungan.</p>
             </div>
-            <div class="text-center" data-animate>
-                <div class="w-20 h-20 rounded-3xl bg-accent-50 border border-accent-100 flex items-center justify-center mx-auto mb-6">
-                    <svg class="w-10 h-10 text-accent-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+
+            {{-- Point 2 --}}
+            <div class="group" data-animate>
+                <div class="w-16 h-16 rounded-2xl bg-slate-50 flex items-center justify-center mb-6 group-hover:bg-accent-600 group-hover:text-white transition-all duration-300 border border-slate-100 group-hover:border-accent-600 shadow-sm group-hover:shadow-xl group-hover:shadow-accent-600/20">
+                    <svg class="w-8 h-8 text-accent-600 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                 </div>
-                <h3 class="text-lg font-bold text-slate-800 mb-3">Support 24/7</h3>
-                <p class="text-sm text-slate-500 leading-relaxed">Tim support kami siap membantu kapan saja. Setiap masalah teknis ditangani dengan cepat dan profesional.</p>
+                <h3 class="text-xl font-bold text-slate-900 mb-4">2. Proaktif, Bukan Reaktif.</h3>
+                <p class="text-slate-600 leading-relaxed text-sm">Sistem monitoring kami bekerja 24/7. Kami sering mengetahui dan menyelesaikan masalah sebelum Anda sadari ada masalah. Bukan menunggu Anda komplain untuk baru bergerak.</p>
             </div>
-            <div class="text-center" data-animate>
-                <div class="w-20 h-20 rounded-3xl bg-purple-50 border border-purple-100 flex items-center justify-center mx-auto mb-6">
-                    <svg class="w-10 h-10 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+
+            {{-- Point 3 --}}
+            <div class="group" data-animate>
+                <div class="w-16 h-16 rounded-2xl bg-slate-50 flex items-center justify-center mb-6 group-hover:bg-indigo-600 group-hover:text-white transition-all duration-300 border border-slate-100 group-hover:border-indigo-600 shadow-sm group-hover:shadow-xl group-hover:shadow-indigo-600/20">
+                    <svg class="w-8 h-8 text-indigo-600 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L4 21V4a2 2 0 012-2h10a2 2 0 012 2v3.571"/></svg>
                 </div>
-                <h3 class="text-lg font-bold text-slate-800 mb-3">Harga Kompetitif</h3>
-                <p class="text-sm text-slate-500 leading-relaxed">Solusi berkualitas enterprise dengan harga yang terjangkau. Kami percaya teknologi harus bisa diakses semua bisnis.</p>
+                <h3 class="text-xl font-bold text-slate-900 mb-4">3. Berbicara Bisnis, Bukan Teknologi.</h3>
+                <p class="text-slate-600 leading-relaxed text-sm">Laporan kami tidak berisi jargon teknis yang membingungkan. Kami menerjemahkan status infrastruktur IT ke dalam bahasa bisnis yang relevan: dampak, risiko, dan rekomendasi yang actionable.</p>
             </div>
-            <div class="text-center" data-animate>
-                <div class="w-20 h-20 rounded-3xl bg-amber-50 border border-amber-100 flex items-center justify-center mx-auto mb-6">
-                    <svg class="w-10 h-10 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+
+            {{-- Point 4 --}}
+            <div class="group" data-animate>
+                <div class="w-16 h-16 rounded-2xl bg-slate-50 flex items-center justify-center mb-6 group-hover:bg-purple-600 group-hover:text-white transition-all duration-300 border border-slate-100 group-hover:border-purple-600 shadow-sm group-hover:shadow-xl group-hover:shadow-purple-600/20">
+                    <svg class="w-8 h-8 text-purple-600 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                 </div>
-                <h3 class="text-lg font-bold text-slate-800 mb-3">Update Berkala</h3>
-                <p class="text-sm text-slate-500 leading-relaxed">Produk kami terus diperbarui dengan fitur baru dan peningkatan performa berdasarkan feedback pengguna.</p>
+                <h3 class="text-xl font-bold text-slate-900 mb-4">4. Remote & Onsite — Sesuai Kebutuhan.</h3>
+                <p class="text-slate-600 leading-relaxed text-sm">Tim kami dapat bekerja sepenuhnya remote untuk efisiensi, namun selalu siap hadir onsite ketika situasi membutuhkan kehadiran fisik. Fleksibilitas tanpa kompromi pada kualitas layanan.</p>
             </div>
-            <div class="text-center" data-animate>
-                <div class="w-20 h-20 rounded-3xl bg-rose-50 border border-rose-100 flex items-center justify-center mx-auto mb-6">
-                    <svg class="w-10 h-10 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+
+            {{-- Point 5 --}}
+            <div class="group" data-animate>
+                <div class="w-16 h-16 rounded-2xl bg-slate-50 flex items-center justify-center mb-6 group-hover:bg-rose-600 group-hover:text-white transition-all duration-300 border border-slate-100 group-hover:border-rose-600 shadow-sm group-hover:shadow-xl group-hover:shadow-rose-600/20">
+                    <svg class="w-8 h-8 text-rose-600 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                 </div>
-                <h3 class="text-lg font-bold text-slate-800 mb-3">Keamanan Data</h3>
-                <p class="text-sm text-slate-500 leading-relaxed">Data Anda aman di tangan kami. Kami menerapkan standar keamanan tingkat enterprise dan enkripsi end-to-end.</p>
+                <h3 class="text-xl font-bold text-slate-900 mb-4">5. Kontrak Jelas, Harga Transparan.</h3>
+                <p class="text-slate-600 leading-relaxed text-sm">Tidak ada biaya kejutan. Setiap engagement didokumentasikan dalam SOW yang jelas — scope, deliverable, SLA, dan harga — sebelum pekerjaan dimulai.</p>
             </div>
-            <div class="text-center" data-animate>
-                <div class="w-20 h-20 rounded-3xl bg-cyan-50 border border-cyan-100 flex items-center justify-center mx-auto mb-6">
-                    <svg class="w-10 h-10 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+
+            {{-- Point 6 --}}
+            <div class="group" data-animate>
+                <div class="w-16 h-16 rounded-2xl bg-slate-50 flex items-center justify-center mb-6 group-hover:bg-amber-600 group-hover:text-white transition-all duration-300 border border-slate-100 group-hover:border-amber-600 shadow-sm group-hover:shadow-xl group-hover:shadow-amber-600/20">
+                    <svg class="w-8 h-8 text-amber-600 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
                 </div>
-                <h3 class="text-lg font-bold text-slate-800 mb-3">Tim Berpengalaman</h3>
-                <p class="text-sm text-slate-500 leading-relaxed">Tim kami terdiri dari para profesional IT berpengalaman yang siap memberikan solusi terbaik untuk bisnis Anda.</p>
+                <h3 class="text-xl font-bold text-slate-900 mb-4">6. Dibangun untuk Hubungan Jangka Panjang.</h3>
+                <p class="text-slate-600 leading-relaxed text-sm">Kami memiliki klien yang bersama kami dari tahun ke tahun — karena kami terus memberikan nilai, bukan sekadar menyelesaikan tiket. Infrastruktur Anda berkembang, dan kami tumbuh bersama Anda.</p>
             </div>
+        </div>
+
+        <div class="mt-20 text-center" data-animate>
+            <a href="{{ route('contact') }}" class="inline-flex items-center justify-center px-10 py-5 bg-primary-600 text-white font-extrabold rounded-2xl shadow-xl shadow-primary-600/20 hover:bg-primary-500 hover:shadow-2xl hover:shadow-primary-500/30 hover:-translate-y-1 transition-all duration-300">
+                Jadwalkan Audit IT Gratis Sekarang
+            </a>
         </div>
     </div>
 </section>
+

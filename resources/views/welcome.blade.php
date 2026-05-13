@@ -16,5 +16,4 @@
     @include('sections.why-us')
     @include('sections.faq')
     @include('sections.cta')
-    @include('sections.contact')
 @endsection
