@@ -1,10 +1,10 @@
 @extends('layouts.app')
 
-@section('title', 'Layanan Konsultan IT & Software Development - Sienative')
-@section('meta-description', 'Berbagai layanan terintegrasi Sienative Digital Indonesia: IT Consulting, Custom Software (ERP, POS), UI/UX Design, Branding, Migrasi Sistem, hingga Server Management.')
-@section('meta-keywords', 'Layanan Sienative, IT Consulting, Software Development, UI/UX Design, Branding Digital, Migrasi Sistem, Server Management, ERP, POS')
-@section('og-title', 'Layanan Solusi Digital Terintegrasi - Sienative')
-@section('og-description', 'Keahlian teknis dan konsultasi strategis dalam satu layanan komprehensif untuk mendigitalkan dan mengembangkan bisnis Anda.')
+@section('title', 'Layanan IT Profesional | Managed Network, Cloud, DevOps & More — Sienative')
+@section('meta-description', 'Temukan layanan IT lengkap dari Sienative: managed network service, cloud infrastructure AWS/GCP, DevOps CI/CD, pengembangan web & mobile, server management, dan IT audit. Satu mitra untuk semua kebutuhan IT bisnis Anda.')
+@section('meta-keywords', 'Managed Network, Cloud AWS GCP, DevOps Indonesia, Web Mobile App, Server Management, IT Support Retainer, IT Audit Consulting')
+@section('og-title', 'Layanan IT Profesional | Managed Network, Cloud, DevOps & More — Sienative')
+@section('og-description', 'Temukan layanan IT lengkap dari Sienative: managed network service, cloud infrastructure AWS/GCP, DevOps CI/CD, pengembangan web & mobile, server management, dan IT audit.')
 @section('canonical', route('services'))
 
 @section('content')
@@ -15,209 +15,111 @@
         <div class="absolute bottom-10 right-10 w-80 h-80 bg-accent-600/10 rounded-full blur-3xl"></div>
 
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm text-xs font-medium text-primary-300 mb-6 border border-white/10 fade-in-up">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm text-xs font-medium text-primary-300 mb-6 border border-white/10 animate-fade-in">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
                 Layanan Profesional
             </div>
-            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white mb-6 fade-in-up delay-100 tracking-tight">Keahlian Kami untuk <span class="gradient-text">Bisnis Anda</span></h1>
-            <p class="text-lg text-slate-400 max-w-3xl mx-auto fade-in-up delay-200 leading-relaxed">Sienative Digital Indonesia menyediakan berbagai layanan yang mencakup konsultasi teknologi, pengembangan sistem, desain produk digital, hingga pengelolaan infrastruktur server, sehingga klien dapat memperoleh solusi teknologi yang terintegrasi dalam satu layanan.</p>
+            <h1 class="text-4xl sm:text-5xl lg:text-7xl font-extrabold text-white mb-6 animate-fade-in-up tracking-tight leading-tight">
+                Solusi IT Lengkap.<br><span class="gradient-text">Satu Tim yang Andal.</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-slate-400 max-w-3xl mx-auto animate-fade-in-up delay-100 leading-relaxed font-light">
+                Setiap layanan kami dirancang untuk memberikan hasil bisnis yang nyata — bukan sekadar pemenuhan spesifikasi teknis.
+            </p>
         </div>
     </section>
 
-    {{-- Main Services Grid --}}
+    {{-- Services Grid --}}
     <section class="py-24 bg-slate-50 relative overflow-hidden">
-        <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-primary-50 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+        <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-primary-50/50 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
         
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="space-y-12 lg:space-y-16">
-                
-                {{-- Service 1: IT Consulting --}}
-                <div class="bg-white rounded-[2rem] p-8 lg:p-12 shadow-sm border border-slate-100 hover:shadow-2xl hover:shadow-primary-600/5 transition-all duration-500 overflow-hidden relative group" data-animate>
-                    <div class="absolute top-0 right-0 w-64 h-64 bg-primary-50 rounded-bl-full -z-10 group-hover:scale-110 transition-transform duration-700"></div>
-                    <div class="grid lg:grid-cols-12 gap-10 items-center">
-                        <div class="lg:col-span-4 lg:order-2 flex justify-center">
-                            <div class="w-32 h-32 lg:w-48 lg:h-48 bg-primary-100 rounded-full flex items-center justify-center text-primary-600 shadow-inner group-hover:-translate-y-2 transition-transform duration-500">
-                                <svg class="w-16 h-16 lg:w-24 lg:h-24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/></svg>
-                            </div>
-                        </div>
-                        <div class="lg:col-span-8 lg:order-1">
-                            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-primary-50 text-xs font-bold text-primary-700 uppercase tracking-widest mb-4">Konsultasi</div>
-                            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6">IT Consulting</h2>
-                            <p class="text-lg text-slate-600 leading-relaxed">
-                                Kami membantu perusahaan dalam merancang strategi teknologi yang tepat melalui pendekatan konsultatif, mulai dari analisis kebutuhan sistem, perancangan arsitektur teknologi, hingga perencanaan implementasi solusi digital yang sesuai dengan kebutuhan bisnis.
-                            </p>
-                        </div>
-                    </div>
-                </div>
+            @php
+                $services = [
+                    [
+                        'title' => 'Managed Network Service',
+                        'subheadline' => 'Jaringan Stabil = Bisnis yang Tidak Terganggu',
+                        'description' => 'Kami merancang, membangun, dan mengelola jaringan LAN/WAN, WiFi enterprise, VPN, dan firewall untuk kantor, sekolah, klinik, kafe, dan gedung komersial. Termasuk monitoring 24/7 dan pemeliharaan berkala.',
+                        'icon' => '<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071a9.9 9.9 0 0114.142 0M2.006 7.05a15 15 0 0121.988 0"/></svg>',
+                        'color' => 'primary'
+                    ],
+                    [
+                        'title' => 'Cloud Infrastructure',
+                        'subheadline' => 'Skalabilitas AWS & GCP tanpa Kerumitan',
+                        'description' => 'Dari arsitektur cloud yang efisien hingga migrasi sistem lama — tim kami memastikan infrastruktur cloud Anda berperforma optimal, aman, dan efisien dari sisi biaya. Termasuk retainer monitoring dan cost optimization.',
+                        'icon' => '<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>',
+                        'color' => 'accent'
+                    ],
+                    [
+                        'title' => 'DevOps & CI/CD Pipeline',
+                        'subheadline' => 'Deployment Lebih Cepat, Risiko Lebih Rendah',
+                        'description' => 'Kami membangun pipeline otomasi mulai dari Docker, Kubernetes, GitHub Actions, hingga Terraform — sehingga tim developer Anda dapat release fitur lebih cepat dengan confidence penuh di lingkungan produksi.',
+                        'icon' => '<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>',
+                        'color' => 'indigo'
+                    ],
+                    [
+                        'title' => 'Web & Mobile App Development',
+                        'subheadline' => 'Aplikasi yang Bukan Hanya Indah, Tapi Scalable',
+                        'description' => 'Dari website company profile hingga sistem manajemen internal dan aplikasi mobile Android/iOS — kami membangun produk digital yang sesuai proses bisnis Anda, dengan arsitektur yang siap tumbuh bersama bisnis Anda.',
+                        'icon' => '<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>',
+                        'color' => 'purple'
+                    ],
+                    [
+                        'title' => 'Server Management',
+                        'subheadline' => 'Lokal, Cloud, atau Hybrid — Kami Kelola Semuanya',
+                        'description' => 'Setup dan pengelolaan server fisik, NAS, virtualisasi (VMware/Proxmox), Linux server, hingga hybrid infrastructure. Termasuk backup strategy, disaster recovery, dan kapasitas planning untuk pertumbuhan bisnis Anda.',
+                        'icon' => '<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"/></svg>',
+                        'color' => 'rose'
+                    ],
+                    [
+                        'title' => 'IT Support & Maintenance Retainer',
+                        'subheadline' => 'Tim IT Anda, Tanpa Biaya Rekrutmen',
+                        'description' => 'Dukungan teknis harian via remote helpdesk dan onsite visit terjadwal. Kontrak bulanan/tahunan yang memberikan ketenangan pikiran: ada tim ahli yang selalu siap ketika Anda butuhkan — tanpa perlu merekrut staf IT sendiri.',
+                        'icon' => '<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>',
+                        'color' => 'teal'
+                    ],
+                    [
+                        'title' => 'IT Audit & Consulting',
+                        'subheadline' => 'Kenali Kondisi IT Anda yang Sebenarnya',
+                        'description' => 'Audit menyeluruh terhadap infrastruktur, keamanan, dan efisiensi sistem IT Anda. Hasilnya: roadmap transformasi digital yang realistis, prioritas investasi yang tepat, dan pemilihan teknologi yang sesuai anggaran dan tujuan bisnis.',
+                        'icon' => '<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>',
+                        'color' => 'amber'
+                    ]
+                ];
+            @endphp
 
-                {{-- Service 2: Custom Software --}}
-                <div class="bg-white rounded-[2rem] p-8 lg:p-12 shadow-sm border border-slate-100 hover:shadow-2xl hover:shadow-accent-600/5 transition-all duration-500 overflow-hidden relative group" data-animate>
-                    <div class="absolute top-0 left-0 w-64 h-64 bg-accent-50 rounded-br-full -z-10 group-hover:scale-110 transition-transform duration-700"></div>
-                    <div class="grid lg:grid-cols-12 gap-10 items-start">
-                        <div class="lg:col-span-4 flex justify-center lg:mt-8">
-                            <div class="w-32 h-32 lg:w-48 lg:h-48 bg-accent-100 rounded-3xl rotate-3 flex items-center justify-center text-accent-600 shadow-inner group-hover:-rotate-3 group-hover:-translate-y-2 transition-transform duration-500">
-                                <svg class="w-16 h-16 lg:w-24 lg:h-24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
-                            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                @foreach($services as $index => $service)
+                    <div class="group bg-white rounded-3xl p-8 shadow-sm border border-slate-100 hover:shadow-2xl hover:shadow-{{ $service['color'] }}-600/5 transition-all duration-500 hover:-translate-y-2 flex flex-col" data-animate>
+                        <div class="w-16 h-16 bg-{{ $service['color'] }}-50 rounded-2xl flex items-center justify-center text-{{ $service['color'] }}-600 mb-6 group-hover:scale-110 transition-transform duration-500">
+                            {!! $service['icon'] !!}
                         </div>
-                        <div class="lg:col-span-8">
-                            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-accent-50 text-xs font-bold text-accent-700 uppercase tracking-widest mb-4">Pengembangan</div>
-                            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6">Custom Software Development</h2>
-                            <p class="text-lg text-slate-600 leading-relaxed mb-6">
-                                Kami mengembangkan berbagai sistem dan aplikasi yang disesuaikan dengan kebutuhan operasional bisnis. Semua sistem dikembangkan dengan memperhatikan skalabilitas, keamanan data, dan kemudahan penggunaan sehingga dapat mendukung pertumbuhan bisnis dalam jangka panjang.
-                            </p>
-                            <div class="grid sm:grid-cols-2 gap-3">
-                                @php
-                                    $softwareTypes = [
-                                        'Company Profile Website', 'Aplikasi Katalog Produk', 
-                                        'Human Resource Management System (HR)', 'Point of Sale (POS)', 
-                                        'Warehouse Management System', 'Enterprise Resource Planning (ERP)', 
-                                        'Sistem Informasi Bisnis lainnya'
-                                    ];
-                                @endphp
-                                @foreach($softwareTypes as $type)
-                                    <div class="flex items-center gap-2">
-                                        <svg class="w-5 h-5 text-accent-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                                        <span class="text-slate-700 font-medium">{{ $type }}</span>
-                                    </div>
-                                @endforeach
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                {{-- Service 3: UI/UX & Product Design --}}
-                <div class="bg-white rounded-[2rem] p-8 lg:p-12 shadow-sm border border-slate-100 hover:shadow-2xl hover:shadow-indigo-600/5 transition-all duration-500 overflow-hidden relative group" data-animate>
-                    <div class="absolute bottom-0 right-0 w-64 h-64 bg-indigo-50 rounded-tl-full -z-10 group-hover:scale-110 transition-transform duration-700"></div>
-                    <div class="grid lg:grid-cols-12 gap-10 items-center">
-                        <div class="lg:col-span-4 lg:order-2 flex justify-center">
-                            <div class="w-32 h-32 lg:w-48 lg:h-48 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-600 shadow-inner group-hover:-translate-y-2 transition-transform duration-500">
-                                <svg class="w-16 h-16 lg:w-24 lg:h-24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
-                            </div>
-                        </div>
-                        <div class="lg:col-span-8 lg:order-1">
-                            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-indigo-50 text-xs font-bold text-indigo-700 uppercase tracking-widest mb-4">Desain</div>
-                            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6">UI/UX Design & Digital Product Design</h2>
-                            <p class="text-lg text-slate-600 leading-relaxed mb-6">
-                                Selain pengembangan sistem, kami juga menyediakan layanan desain produk digital untuk memastikan setiap aplikasi memiliki tampilan yang profesional, intuitif, dan mudah digunakan oleh pengguna. Pendekatan desain kami berfokus pada user experience, efisiensi penggunaan sistem, dan konsistensi visual.
-                            </p>
-                            <div class="grid sm:grid-cols-2 gap-4">
-                                <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 flex items-start gap-3">
-                                    <div class="w-2 h-2 rounded-full bg-indigo-400 mt-2 shrink-0"></div>
-                                    <span class="text-slate-700">UI/UX Design untuk aplikasi web dan mobile</span>
-                                </div>
-                                <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 flex items-start gap-3">
-                                    <div class="w-2 h-2 rounded-full bg-indigo-400 mt-2 shrink-0"></div>
-                                    <span class="text-slate-700">Desain antarmuka sistem bisnis</span>
-                                </div>
-                                <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 flex items-start gap-3">
-                                    <div class="w-2 h-2 rounded-full bg-indigo-400 mt-2 shrink-0"></div>
-                                    <span class="text-slate-700">Desain dashboard dan sistem administrasi</span>
-                                </div>
-                                <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 flex items-start gap-3">
-                                    <div class="w-2 h-2 rounded-full bg-indigo-400 mt-2 shrink-0"></div>
-                                    <span class="text-slate-700">Wireframe dan prototyping aplikasi</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                {{-- Service 4: Branding --}}
-                <div class="bg-white rounded-[2rem] p-8 lg:p-12 shadow-sm border border-slate-100 hover:shadow-2xl hover:shadow-purple-600/5 transition-all duration-500 overflow-hidden relative group" data-animate>
-                    <div class="absolute bottom-0 left-0 w-64 h-64 bg-purple-50 rounded-tr-full -z-10 group-hover:scale-110 transition-transform duration-700"></div>
-                    <div class="grid lg:grid-cols-12 gap-10 items-center">
-                        <div class="lg:col-span-4 flex justify-center">
-                            <div class="w-32 h-32 lg:w-48 lg:h-48 bg-purple-100 rounded-[2.5rem] -rotate-6 flex items-center justify-center text-purple-600 shadow-inner group-hover:rotate-6 group-hover:-translate-y-2 transition-transform duration-500">
-                                <svg class="w-16 h-16 lg:w-24 lg:h-24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                            </div>
-                        </div>
-                        <div class="lg:col-span-8">
-                            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-purple-50 text-xs font-bold text-purple-700 uppercase tracking-widest mb-4">Identitas</div>
-                            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6">Branding & Digital Identity</h2>
-                            <p class="text-lg text-slate-600 leading-relaxed mb-6">
-                                Untuk mendukung pengembangan produk digital secara menyeluruh, kami juga menyediakan layanan branding dan identitas visual yang dapat digunakan oleh perusahaan maupun produk digital yang dikembangkan. Kami membantu bisnis membangun identitas digital yang kuat, profesional, dan mudah dikenali.
-                            </p>
-                            <div class="flex flex-wrap gap-3">
-                                <span class="px-4 py-2 bg-purple-50 text-purple-700 rounded-lg text-sm font-medium border border-purple-100">Desain logo perusahaan/produk</span>
-                                <span class="px-4 py-2 bg-purple-50 text-purple-700 rounded-lg text-sm font-medium border border-purple-100">Desain identitas visual brand</span>
-                                <span class="px-4 py-2 bg-purple-50 text-purple-700 rounded-lg text-sm font-medium border border-purple-100">Desain tampilan aplikasi & website</span>
-                                <span class="px-4 py-2 bg-purple-50 text-purple-700 rounded-lg text-sm font-medium border border-purple-100">Desain aset digital bisnis</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                {{-- Service 5 & 6 Side by Side on Desktop --}}
-                <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 w-full">
-                    
-                    {{-- Service 5: Migration --}}
-                    <div class="bg-white rounded-[2rem] p-8 lg:p-10 shadow-sm border border-slate-100 hover:shadow-2xl hover:shadow-rose-600/5 transition-all duration-500 group flex flex-col h-full" data-animate>
-                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-rose-50 text-xs font-bold text-rose-700 uppercase tracking-widest mb-6 w-max border border-rose-100">Infrastruktur</div>
-                        
-                        <div class="w-20 h-20 bg-rose-100 rounded-2xl flex items-center justify-center text-rose-600 mb-6 group-hover:scale-110 transition-transform duration-500">
-                            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-                        </div>
-                        
-                        <h2 class="text-2xl font-extrabold text-slate-900 mb-4">System Migration & Modernization</h2>
-                        <p class="text-slate-600 leading-relaxed mb-6 flex-grow">
-                            Kami membantu perusahaan dalam melakukan migrasi dan modernisasi sistem, terutama bagi bisnis yang ingin meningkatkan performa teknologi yang sudah digunakan.
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">{{ $service['title'] }}</h3>
+                        <p class="text-sm font-semibold text-{{ $service['color'] }}-600 mb-4">{{ $service['subheadline'] }}</p>
+                        <p class="text-slate-600 leading-relaxed text-sm flex-grow">
+                            {{ $service['description'] }}
                         </p>
-                        
-                        <ul class="space-y-3 mt-auto">
-                            <li class="flex items-start gap-3">
-                                <svg class="w-5 h-5 text-rose-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                                <span class="text-sm font-medium text-slate-700">Migrasi aplikasi ke sistem baru</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <svg class="w-5 h-5 text-rose-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                                <span class="text-sm font-medium text-slate-700">Migrasi server dan infrastruktur</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <svg class="w-5 h-5 text-rose-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                                <span class="text-sm font-medium text-slate-700">Modernisasi aplikasi lama (legacy system)</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <svg class="w-5 h-5 text-rose-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                                <span class="text-sm font-medium text-slate-700">Optimalisasi performa & keamanan</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    {{-- Service 6: Server --}}
-                    <div class="bg-white rounded-[2rem] p-8 lg:p-10 shadow-sm border border-slate-100 hover:shadow-2xl hover:shadow-teal-600/5 transition-all duration-500 group flex flex-col h-full" data-animate>
-                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-teal-50 text-xs font-bold text-teal-700 uppercase tracking-widest mb-6 w-max border border-teal-100">Manajemen</div>
-                        
-                        <div class="w-20 h-20 bg-teal-100 rounded-2xl flex items-center justify-center text-teal-600 mb-6 group-hover:scale-110 transition-transform duration-500">
-                            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"/></svg>
+                        <div class="mt-8 pt-6 border-t border-slate-50 flex items-center justify-between">
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Layanan {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                            <div class="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-300 group-hover:bg-{{ $service['color'] }}-600 group-hover:text-white transition-colors duration-300">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </div>
                         </div>
-                        
-                        <h2 class="text-2xl font-extrabold text-slate-900 mb-4">Infrastruktur & Server Management</h2>
-                        <p class="text-slate-600 leading-relaxed mb-6 flex-grow">
-                            Sienative menyediakan layanan pengelolaan infrastruktur teknologi untuk memastikan sistem bisnis dapat berjalan secara stabil dan aman.
-                        </p>
-                        
-                        <ul class="space-y-3 mt-auto">
-                            <li class="flex items-start gap-3">
-                                <svg class="w-5 h-5 text-teal-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                                <span class="text-sm font-medium text-slate-700">Setup dan konfigurasi server</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <svg class="w-5 h-5 text-teal-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                                <span class="text-sm font-medium text-slate-700">Deployment aplikasi</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <svg class="w-5 h-5 text-teal-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                                <span class="text-sm font-medium text-slate-700">Cloud infrastructure management</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <svg class="w-5 h-5 text-teal-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                                <span class="text-sm font-medium text-slate-700">Monitoring & maintenance sistem (Optimasi)</span>
-                            </li>
-                        </ul>
                     </div>
+                @endforeach
 
+                {{-- Custom CTA Card inside grid for 8th slot (empty) --}}
+                <div class="group bg-gradient-to-br from-primary-600 to-primary-700 rounded-3xl p-8 shadow-lg shadow-primary-600/20 hover:shadow-primary-600/30 transition-all duration-500 flex flex-col justify-center items-center text-center">
+                    <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center text-white mb-6 animate-pulse">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Butuh Solusi Khusus?</h3>
+                    <p class="text-white/80 text-sm mb-8 leading-relaxed">
+                        Kami siap merancang solusi yang spesifik sesuai tantangan unik bisnis Anda.
+                    </p>
+                    <a href="{{ route('contact') }}" class="px-6 py-3 bg-white text-primary-700 font-bold rounded-xl hover:bg-slate-50 transition-colors shadow-sm">
+                        Hubungi Tim Ahli
+                    </a>
                 </div>
-
             </div>
         </div>
     </section>
@@ -227,19 +129,24 @@
         @include('sections.process')
     </div>
 
-    {{-- CTA --}}
+    {{-- CTA Section --}}
     <section class="py-24 bg-gradient-to-br from-slate-900 to-slate-800 relative overflow-hidden">
         <div class="absolute inset-0 dot-pattern opacity-10"></div>
         <div class="absolute top-0 right-0 w-96 h-96 bg-primary-600/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10" data-animate>
-            <h2 class="text-2xl sm:text-4xl font-extrabold text-white mb-6">Siap Memulai Transformasi Bisnis Anda?</h2>
-            <p class="text-base sm:text-lg text-slate-300 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
-                Mari berdiskusi mengenai tantangan bisnis yang Anda hadapi dan temukan solusi inovatif bersama ahli teknologi kami.
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-6">Diskusikan Kebutuhan IT Bisnis Anda</h2>
+            <p class="text-lg text-slate-300 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+                Mari berkolaborasi untuk membangun infrastruktur yang tangguh dan aplikasi yang cerdas untuk masa depan bisnis Anda.
             </p>
-            <a href="{{ route('contact') }}" class="inline-flex w-full sm:w-auto justify-center items-center gap-3 px-6 py-3 sm:px-8 sm:py-4 text-sm sm:text-base bg-primary-600 text-white font-bold rounded-2xl shadow-lg shadow-primary-600/30 hover:bg-primary-500 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-                Konsultasi Proyek Sekarang
-                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-            </a>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="{{ route('contact') }}" class="inline-flex w-full sm:w-auto justify-center items-center gap-3 px-8 py-4 bg-primary-600 text-white font-bold rounded-2xl shadow-lg shadow-primary-600/30 hover:bg-primary-500 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                    Mulai Konsultasi Gratis
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+                <a href="https://wa.me/{{ \App\Models\Setting::get('contact_whatsapp') }}" class="inline-flex w-full sm:w-auto justify-center items-center gap-3 px-8 py-4 bg-white/5 backdrop-blur-sm text-white font-bold rounded-2xl border border-white/10 hover:bg-white/10 transition-all duration-300">
+                    Chat via WhatsApp
+                </a>
+            </div>
         </div>
     </section>
 
